@@ -1,0 +1,527 @@
+{
+ "67p": {
+  "map": "observations/67p.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/67p.jpg",
+  "mesh": "observations/67p.mesh",
+  "exposure": 2.27
+ },
+ "amalthea": {
+  "map": "observations/amalthea.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/lores/amalthea.jpg",
+  "mesh": "observations/amalthea.mesh",
+  "exposure": 1
+ },
+ "ariel": {
+  "map": "observations/ariel.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/ariel.jpg"
+ },
+ "486958": {
+  "map": "observations/arrokoth.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/arrokoth.jpg",
+  "mesh": "observations/arrokoth.mesh",
+  "exposure": 2.62
+ },
+ "atlas": {
+  "map": "observations/atlas.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/atlas.jpg",
+  "mesh": "observations/atlas.mesh",
+  "exposure": 1
+ },
+ "101955": {
+  "map": "observations/bennu.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/bennu.jpg",
+  "mesh": "observations/bennu.mesh",
+  "exposure": 2.76
+ },
+ "callisto": {
+  "map": "observations/callisto.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/callisto.jpg"
+ },
+ "calypso": {
+  "map": "observations/calypso.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/lores/calypso.jpg",
+  "mesh": "observations/calypso.mesh",
+  "exposure": 1
+ },
+ "1": {
+  "map": "observations/ceres.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/ceres.jpg",
+  "photo": "observations/shot-ceres.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA19581"
+ },
+ "charon": {
+  "map": "observations/charon.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/charon.jpg"
+ },
+ "daphnis": {
+  "map": "observations/daphnis.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/lores/daphnis.jpg",
+  "mesh": "observations/daphnis.mesh",
+  "exposure": 1
+ },
+ "deimos": {
+  "map": "observations/deimos.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/deimos.jpg",
+  "mesh": "observations/deimos.mesh",
+  "exposure": 5.5
+ },
+ "65803": {
+  "map": "observations/didymos.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/didymos.jpg",
+  "mesh": "observations/didymos.mesh",
+  "exposure": 1
+ },
+ "152830": {
+  "map": "observations/dinkinesh.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/dinkinesh.jpg",
+  "mesh": "observations/dinkinesh.mesh",
+  "exposure": 1
+ },
+ "dione": {
+  "map": "observations/dione.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/dione.jpg"
+ },
+ "52246": {
+  "map": "observations/donaldjohanson.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/donaldjohanson.jpg",
+  "mesh": "observations/donaldjohanson.mesh",
+  "exposure": 1
+ },
+ "enceladus": {
+  "map": "observations/enceladus.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/enceladus.jpg",
+  "photo": "observations/shot-enceladus.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA06140"
+ },
+ "epimetheus": {
+  "map": "observations/epimetheus.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/epimetheus.jpg",
+  "mesh": "observations/epimetheus.mesh",
+  "exposure": 1
+ },
+ "433": {
+  "map": "observations/eros.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/eros.jpg",
+  "mesh": "observations/eros.mesh",
+  "exposure": 1.37
+ },
+ "europa": {
+  "map": "observations/europa.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/europa.jpg",
+  "photo": "observations/shot-europa.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA19048"
+ },
+ "ganymede": {
+  "map": "observations/ganymede.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/ganymede.jpg",
+  "photo": "observations/shot-ganymede.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA00716"
+ },
+ "951": {
+  "map": "observations/gaspra.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/gaspra.jpg",
+  "mesh": "observations/gaspra.mesh",
+  "exposure": 1.16
+ },
+ "helene": {
+  "map": "observations/helene.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/helene.jpg",
+  "mesh": "observations/helene.mesh",
+  "exposure": 1
+ },
+ "hydra": {
+  "map": "observations/hydra.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/lores/hydra.jpg",
+  "mesh": "observations/hydra.mesh",
+  "exposure": 1
+ },
+ "hyperion": {
+  "map": "observations/hyperion.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/hyperion.jpg",
+  "photo": "observations/pic-Hyperion.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Hyperion_true.jpg",
+  "mesh": "observations/hyperion.mesh",
+  "exposure": 1
+ },
+ "iapetus": {
+  "map": "observations/iapetus.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/iapetus.jpg"
+ },
+ "243": {
+  "map": "observations/ida.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/ida.jpg",
+  "photo": "observations/pic-Ida.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:243_ida_crop.jpg",
+  "mesh": "observations/ida.mesh",
+  "exposure": 1.84
+ },
+ "io": {
+  "map": "observations/io.png",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/io.png",
+  "photo": "observations/shot-io.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA02308"
+ },
+ "25143": {
+  "map": "observations/itokawa.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/itokawa.jpg",
+  "mesh": "observations/itokawa.mesh",
+  "exposure": 4.3
+ },
+ "janus": {
+  "map": "observations/janus.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/janus.jpg",
+  "mesh": "observations/janus.mesh",
+  "exposure": 1
+ },
+ "jupiter": {
+  "map": "observations/jupiter.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/jupiter.jpg",
+  "photo": "observations/pic-Jupiter.png",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png"
+ },
+ "larissa": {
+  "map": "observations/larissa.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/lores/larissa.jpg",
+  "mesh": "observations/larissa.mesh",
+  "exposure": 1.02
+ },
+ "21": {
+  "map": "observations/lutetia.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/lutetia.jpg",
+  "mesh": "observations/lutetia.mesh",
+  "exposure": 1
+ },
+ "mars": {
+  "map": "observations/mars.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/mars.jpg",
+  "photo": "observations/shot-mars.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA00407"
+ },
+ "253": {
+  "map": "observations/mathilde.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/mathilde.jpg",
+  "mesh": "observations/mathilde.mesh",
+  "exposure": 9
+ },
+ "mercury": {
+  "map": "observations/mercury.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/mercury.jpg",
+  "photo": "observations/pic-Mercury.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg"
+ },
+ "metis": {
+  "map": "observations/metis.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/lores/metis.jpg",
+  "mesh": "observations/metis.mesh",
+  "exposure": 1.07
+ },
+ "mimas": {
+  "map": "observations/mimas.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/mimas.jpg",
+  "mesh": "observations/mimas.mesh",
+  "exposure": 1
+ },
+ "miranda": {
+  "map": "observations/miranda.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/miranda.jpg"
+ },
+ "moon": {
+  "map": "observations/moon.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/moon.jpg",
+  "photo": "observations/shot-moon.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA00302"
+ },
+ "nix": {
+  "map": "observations/nix.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/nix.jpg",
+  "mesh": "observations/nix.mesh",
+  "exposure": 1
+ },
+ "oberon": {
+  "map": "observations/oberon.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/oberon.jpg"
+ },
+ "pan": {
+  "map": "observations/pan.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/lores/pan.jpg",
+  "mesh": "observations/pan.mesh",
+  "exposure": 1
+ },
+ "pandora": {
+  "map": "observations/pandora.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/pandora.jpg",
+  "mesh": "observations/pandora.mesh",
+  "exposure": 1
+ },
+ "phobos": {
+  "map": "observations/phobos.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/phobos.jpg",
+  "mesh": "observations/phobos.mesh",
+  "exposure": 9
+ },
+ "phoebe": {
+  "map": "observations/phoebe.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/phoebe.jpg",
+  "mesh": "observations/phoebe.mesh",
+  "exposure": 2.36
+ },
+ "pluto": {
+  "map": "observations/pluto.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/pluto.jpg",
+  "photo": "observations/shot-pluto.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA19952"
+ },
+ "prometheus": {
+  "map": "observations/prometheus.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/prometheus.jpg",
+  "mesh": "observations/prometheus.mesh",
+  "exposure": 1
+ },
+ "proteus": {
+  "map": "observations/proteus.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/lores/proteus.jpg",
+  "mesh": "observations/proteus.mesh",
+  "exposure": 1.05
+ },
+ "puck": {
+  "map": "observations/puck.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/puck.jpg",
+  "mesh": "observations/puck.mesh",
+  "exposure": 1
+ },
+ "rhea": {
+  "map": "observations/rhea.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/rhea.jpg",
+  "photo": "observations/shot-rhea.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA07763"
+ },
+ "162173": {
+  "map": "observations/ryugu.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/ryugu.jpg",
+  "mesh": "observations/ryugu.mesh",
+  "exposure": 3.33
+ },
+ "saturn": {
+  "map": "observations/saturn.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/saturn.jpg",
+  "photo": "observations/shot-saturn.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA17172"
+ },
+ "2867": {
+  "map": "observations/steins.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/lores/steins.jpg",
+  "mesh": "observations/steins.mesh",
+  "exposure": 1
+ },
+ "telesto": {
+  "map": "observations/telesto.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/telesto.jpg",
+  "mesh": "observations/telesto.mesh",
+  "exposure": 1
+ },
+ "tethys": {
+  "map": "observations/tethys.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/tethys.jpg"
+ },
+ "thebe": {
+  "map": "observations/thebe.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/lores/thebe.jpg",
+  "mesh": "observations/thebe.mesh",
+  "exposure": 1
+ },
+ "titan": {
+  "map": "observations/titan-clouds.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/titan-clouds.jpg",
+  "photo": "observations/nasa3.jpg",
+  "photoSource": "https://science.nasa.gov/resource/cassinis-view-of-titan-natural-color-composite/"
+ },
+ "titania": {
+  "map": "observations/titania.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/titania.jpg"
+ },
+ "98943": {
+  "map": "observations/torifune.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/torifune.jpg",
+  "mesh": "observations/torifune.mesh",
+  "exposure": 1
+ },
+ "triton": {
+  "map": "observations/triton.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/triton.jpg",
+  "photo": "observations/shot-triton.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA00317"
+ },
+ "umbriel": {
+  "map": "observations/umbriel.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/umbriel.jpg"
+ },
+ "uranus": {
+  "map": "observations/uranus.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/uranus.jpg",
+  "photo": "observations/shot-uranus.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA18182"
+ },
+ "venus": {
+  "map": "observations/venus-clouds.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/medres/venus-clouds.jpg",
+  "photo": "observations/pic-Venus.png",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Venus_Mariner_10_true_color.png"
+ },
+ "4": {
+  "map": "observations/vesta.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/vesta.jpg",
+  "photo": "observations/shot-vesta.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA14322",
+  "mesh": "observations/vesta.mesh",
+  "exposure": 1
+ },
+ "2": {
+  "photo": "observations/pic-Pallas.png",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Potw1749a_Pallas_crop.png"
+ },
+ "136108": {
+  "photo": "observations/pic-Haumea.png",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Haumea_Hubble.png"
+ },
+ "136199": {
+  "photo": "observations/pic-Eris.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Eris_and_moon_Dysnomia_JWST_NIRCam.jpg"
+ },
+ "136472": {
+  "photo": "observations/pic-Makemake.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Makemake_and_its_moon.jpg"
+ },
+ "3": {
+  "photo": "observations/pic-Juno.png",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:3_Juno_VLT_%282021%29.png"
+ },
+ "1p": {
+  "photo": "observations/pic-Halley.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Lspn_comet_halley.jpg"
+ },
+ "7": {
+  "photo": "observations/pic-Iris.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Iris_asteroid_eso.jpg"
+ },
+ "elara": {
+  "photo": "observations/pic-Elara.png",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Elara_-_New_Horizons.png"
+ },
+ "pasiphae": {
+  "photo": "observations/pic-Pasiphae.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Pasipha%C3%A9.jpg"
+ },
+ "nereid": {
+  "photo": "observations/pic-Nereid.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Nereid-Voyager2.jpg"
+ },
+ "himalia": {
+  "photo": "observations/pic-Himalia.png",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Himalia.png"
+ },
+ "carme": {
+  "photo": "observations/pic-Carme.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Carm%C3%A9.jpg"
+ },
+ "sinope": {
+  "photo": "observations/pic-Sinope.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Sinop%C3%A9.jpg"
+ },
+ "ananke": {
+  "photo": "observations/pic-Ananke.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Anank%C3%A9.jpg"
+ },
+ "lysithea": {
+  "photo": "observations/pic-Lysithea.png",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Lysithea_2MASS_JHK_color_composite.png"
+ },
+ "adrastea": {
+  "photo": "observations/pic-Adrastea.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Adrastea.jpg"
+ },
+ "despina": {
+  "photo": "observations/pic-Despina.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Despina.jpg"
+ },
+ "kerberos": {
+  "photo": "observations/pic-Kerberos.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Kerberos_%28moon%29.jpg"
+ },
+ "styx": {
+  "photo": "observations/pic-Styx.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Styx_%28moon%29.jpg"
+ },
+ "galatea": {
+  "photo": "observations/pic-Galatea.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Galatea_moon.jpg"
+ },
+ "naiad": {
+  "photo": "observations/pic-Naiad.png",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Naiad_Voyager.png"
+ },
+ "methone": {
+  "photo": "observations/pic-Methone.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Methone_PIA14633.jpg"
+ },
+ "pallene": {
+  "photo": "observations/pic-Pallene.png",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Pallene_Cassini_color-crop_20101016.png"
+ },
+ "anthe": {
+  "photo": "observations/pic-Anthe.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Anthe_crop.jpg"
+ },
+ "polydeuces": {
+  "photo": "observations/pic-Polydeuces.png",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Polydeuces_PIA08209.png"
+ },
+ "ophelia": {
+  "photo": "observations/pic-Ophelia.png",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Cordelia_Ophelia_Voyager_2_labeled.png"
+ },
+ "cordelia": {
+  "photo": "observations/pic-Cordelia.png",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Cordelia_Ophelia_Voyager_2_labeled.png"
+ },
+ "albiorix": {
+  "photo": "observations/pic-Albiorix.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Albiorix_WISE-W4.jpg"
+ },
+ "99942": {
+  "photo": "observations/pic-Apophis.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:PIA24168-Asteroid-99942Apophis-RadarImages-20210326.jpg"
+ },
+ "19p": {
+  "photo": "observations/pic-19P.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Comet_Borrelly_Nucleus.jpg"
+ },
+ "103p": {
+  "photo": "observations/pic-103P.png",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:Introducing_Comet_Hartley_2.png"
+ },
+ "sun": {
+  "photo": "observations/shot-sun.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA03149",
+  "mapSource": "https://www.solarsystemscope.com/textures/"
+ },
+ "neptune": {
+  "photo": "observations/shot-neptune.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA01492",
+  "mapSource": "https://www.solarsystemscope.com/textures/"
+ },
+ "earth": {
+  "photo": "observations/blue.jpg",
+  "photoSource": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+  "mapSource": "https://www.solarsystemscope.com/textures/"
+ },
+ "9p": {
+  "photo": "observations/shot-9p.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA02142"
+ },
+ "134340": {
+  "map": "observations/pluto.jpg",
+  "mapSource": "https://github.com/CelestiaProject/CelestiaContent/blob/master/textures/hires/pluto.jpg",
+  "photo": "observations/shot-pluto.jpg",
+  "photoSource": "https://images.nasa.gov/details/PIA19952"
+ }
+}
