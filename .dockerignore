@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!public/
+!public/**
+!COMET
+!num.gz
+!un.gz
+!server.py
+!production.py

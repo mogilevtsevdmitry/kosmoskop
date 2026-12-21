@@ -1,0 +1,92 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon href="data:,"><title>Космоскоп · Солнечная система</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#030610;color:#f4f6ff;font:14px -apple-system,BlinkMacSystemFont,Arial;overflow:hidden;--gold:#ffcf88;--line:#ffffff24}canvas,#labels{position:fixed;inset:0;touch-action:none}#labels{pointer-events:none}button,input,select{font:inherit;color:inherit;background:transparent;border:0;border-radius:10px;padding:10px;cursor:pointer}button:hover,select:hover,.on{background:#ffffff14;color:var(--gold)}option{background:#121822}input{cursor:text;background:#ffffff0b;min-width:0}header,footer,.row,nav{display:flex;align-items:center;gap:10px}header,footer,aside,main,#labels button,#results,#hint{position:absolute}header{inset:24px 3% auto}strong{font-size:17px;letter-spacing:5px;margin-right:auto;display:flex;align-items:center;gap:14px}svg{vertical-align:middle}section,header>button,#search,aside,footer,#results,dialog{background:#0b111deb;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px #0004;color:white}header>button,#search{border-radius:30px;padding:12px 18px}#search{width:242px}#results{right:3%;top:80px;width:320px;max-height:60vh;overflow:auto;z-index:5}#results button{display:block;width:100%;text-align:left}#results:empty{display:none}main{left:5%;top:29%;pointer-events:none}h1{font-size:clamp(44px,5.6vw,94px);font-weight:500;letter-spacing:-.05em;margin:12px 0 26px;max-width:38vw;overflow-wrap:anywhere}small,b{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}p{color:#abb6c9;line-height:1.55}#facts{border-left:1px solid #ffc67888;padding-left:17px;line-height:1.7;font-size:17px}span{color:#a7b3c5;font-size:13px}aside{right:3%;top:38%;display:grid;padding:4px}aside button{font-size:21px;width:42px}footer{bottom:22px;left:50%;transform:translateX(-50%);flex-direction:column;padding:10px 20px;width:min(940px,94%);gap:6px;border-radius:24px}nav{width:100%;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;overflow-x:auto;overflow-y:hidden}
+nav::-webkit-scrollbar{height:4px}
+nav::-webkit-scrollbar-track{background:#ffffff0b;border-radius:4px}
+nav::-webkit-scrollbar-thumb{background:#ffcf8875;border-radius:4px}
+nav::-webkit-scrollbar-thumb:hover{background:#ffcf88be}
+@supports not selector(::-webkit-scrollbar){nav{scrollbar-width:thin;scrollbar-color:#ffcf8875 #ffffff0b}}nav button{font-size:12px;color:#bcc5d4;min-width:66px;padding:6px}i{display:block;margin:auto auto 8px;width:32px;height:32px;border-radius:50%;background-size:cover;background-position:center;box-shadow:inset -9px -3px 10px #000c}nav .on i{outline:1px solid var(--gold);outline-offset:3px}#play{background:var(--gold);color:#16121a;border-radius:100%;width:40px;height:40px}footer .row{width:100%;justify-content:space-between}#date{font-variant-numeric:tabular-nums}#slider{padding:0;accent-color:var(--gold);width:18%;cursor:pointer}#labels button{pointer-events:auto;font-size:12px;text-shadow:0 1px 5px black;white-space:nowrap;padding:4px;transform:translate(-5px,-50%)}#labels button:before{content:'●';color:var(--gold);margin-right:7px}dialog{padding:24px;width:min(465px,95vw)}dialog::backdrop{background:#0009}dialog input{width:130px}dialog button{background:#ffffff10}a{color:var(--gold)}#hint{top:94px;left:3%;max-width:80%;color:var(--gold);pointer-events:none;font-size:13px}#legend{white-space:pre-line;font:13px/1.6 monospace}#facts span{display:block}#facts div{margin-bottom:13px}
+@media(max-width:800px){header{flex-wrap:wrap;gap:3px;top:10px}strong{font-size:12px;letter-spacing:2px}header>button,#search{font-size:12px;padding:9px}#search{width:155px}main{top:17%}h1{font-size:32px;margin:6px 0;max-width:85vw}#facts{display:none}footer{padding:6px;bottom:8px}footer .row{flex-wrap:wrap;gap:2px;font-size:12px}nav{gap:0}#slider{width:25%}#hint{top:110px;font-size:10px}aside{right:1%}#results{top:90px}}
+
+main{pointer-events:auto;background:linear-gradient(120deg,#0d1523f5,#080e18de);border:1px solid var(--line);border-radius:20px;left:2.6%;top:clamp(98px,15vh,155px);width:min(360px,32vw);max-height:calc(100dvh - clamp(98px,15vh,155px) - 205px);overflow:auto;padding:20px;scrollbar-width:thin;scrollbar-color:#ffcf8866 transparent;overscroll-behavior:contain}
+main h1{font-size:clamp(26px,3vw,42px);margin:7px 0 0;max-width:100%;line-height:1.08}
+#kind{display:block;padding-right:24px;line-height:1.55}
+#fold{float:right;position:sticky;top:0;background:#1a2131;padding:4px 8px;z-index:1}
+#fold:before{content:'⌃'}
+.folded #fold:before{content:'⌄'}
+.folded #facts{display:none}
+#facts{display:block;border:0;padding:0;line-height:1.45;font-size:13px}
+#facts p{font-size:14px;color:#c5cfdf;margin:13px 0}
+#facts div{display:flex;align-items:baseline;justify-content:space-between;gap:7px;border-bottom:1px solid #ffffff0f;margin:0;padding:6px 0}
+#facts strong{display:block;font:500 13px/1.45 -apple-system,BlinkMacSystemFont,Arial;letter-spacing:0;text-align:right;margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+#facts h3{font-size:10px;font-weight:600;letter-spacing:1.45px;text-transform:uppercase;color:var(--gold);margin:20px 0 4px}
+#facts a{display:inline-block;margin-top:16px;text-decoration:none}
+@media(max-width:1000px){main{top:128px;width:33vw;padding:13px;max-height:calc(100dvh - 322px)}#facts span,#facts strong{font-size:12px}}
+@media(max-width:800px){aside{top:20%;transform:scale(.85);transform-origin:top right}main{top:auto;bottom:184px;width:94%;left:3%;max-height:31dvh;padding:11px 15px}main h1{font-size:23px;margin:2px 0}#kind{font-size:10px}#facts p{font-size:13px;margin:7px 0}#facts h3{margin-top:10px}}
+@media(max-height:680px){main{top:136px;bottom:auto;width:min(65vw,340px);max-height:35vh}aside{top:27%}}
+#family{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+#family:empty,.folded #family,body.experiment #moonLabels{display:none}
+#family button,#family select{font-size:12px;border:1px solid #ffffff24;background:#ffffff09;padding:6px 8px;border-radius:9px}
+#family button:first-child{color:var(--gold);border-color:#ffcf8850}
+#family button:hover,#family select:hover{background:#ffcf881f}
+#family select{max-width:160px;min-width:130px;flex:1 0 130px}
+#moonLabels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#moonLabels button{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);padding:0;width:max(15px,var(--dia));height:max(15px,var(--dia));border-radius:50%;background:none}
+#moonLabels button::before{content:'';position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:var(--dia);height:var(--dia);border-radius:50%;box-shadow:0 0 6px #b5ddff99,inset 0 0 3px #fff;border:1px solid #c9e6ffac}
+#moonLabels span{position:absolute;left:100%;top:50%;transform:translateY(-50%);font-size:12px;white-space:nowrap;color:#e3efff;text-shadow:0 1px 3px black,0 1px 5px black;padding:4px 5px;border-radius:6px;background:#08122288}
+#moonLabels button:hover span{display:block;color:var(--gold);background:#091526}
+#moonLabels button:hover{z-index:4}#moonLabels button:has(span:not([hidden])){z-index:2}#moonLabels{z-index:0}
+#facts figure{display:flex;align-items:center;gap:14px;margin:12px 0;color:#dfeafa}
+#facts figure a{margin:0}#facts figure img{display:block;width:82px;height:68px;object-fit:contain;background:#000;border-radius:10px}
+#facts figcaption a{margin-top:5px;font-size:12px}#facts .provenance{font-size:12px}
+#observation{position:absolute;left:60%;top:44%;transform:translate(-50%,-50%);text-align:center;max-width:48vw}
+#observation img{display:block;max-width:48vw;max-height:53vh;margin:auto;border-radius:10px;cursor:zoom-in}
+#observation p{font-size:14px;color:#e3ebfa;background:#080e18de;padding:8px 14px;border-radius:12px}
+body.experiment #observation{display:none}
+@media(max-width:800px){#observation{left:45%;top:32%;max-width:68vw}#observation img{max-width:68vw;max-height:23vh}}
+</style>
+<body><div id=observation hidden></div><div id=moonLabels></div><div id=labels></div>
+<header><strong><svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="#ffcf88" stroke-width="1.6"><circle cx="22" cy="22" r="14"/><ellipse cx="22" cy="22" rx="22" ry="6" transform="rotate(-35 22 22)"/><circle cx="37" cy="10" r="3" fill="#ffcf88"/></svg>КОСМОСКОП</strong>
+<button id=experiments>✧　Гипотезы</button><button id=overview>◎　Вся система</button><button id=paths class=on>◌　Орбиты</button><button id=compare>Сравнить орбиты</button><input id=search placeholder="⌕　Поиск по каталогу" autocomplete=off><button id=help>?</button></header>
+<div id=results></div><div id=hint></div>
+<main><button id=fold aria-expanded=true aria-controls=facts aria-label="Свернуть или развернуть сведения"></button><small id=kind></small><h1></h1><div id=family></div><div id=facts></div></main>
+<aside><button id=plus title="Приблизить">+</button><button id=minus title="Отдалить">−</button><button id=center title="К объекту">⊙</button><button id=full title="Полный экран">⛶</button></aside>
+<footer><nav></nav><div class=row><button id=date></button><input type=range id=slider min=-365 max=365 value=0 title="Сдвиг на ±365 дней"><div class=row style="width:auto"><button id=back title="Назад">◀◀</button><button id=play title="Пауза">Ⅱ</button><button id=forward class=on title="Вперёд">▶▶</button></div><select id=speed><option value=0.000011574074>Реальное время</option><option value=.041666667 selected>1 час / сек</option><option value=1>1 день / сек</option><option value=30>30 дней / сек</option><option value=365.25>1 год / сек</option><option value=3652.5>10 лет / сек</option><option value=36525>100 лет / сек</option><option value=365250>1000 лет / сек</option></select><button id=now>Сейчас</button></div></footer>
+<dialog id=panel><button style="float:right" onclick="panel.close()">✕</button><h2>Интервал</h2><p>Годы по астрономической нумерации. Год 0 соответствует 1 году до н. э.</p><div class=row><input id=start type=number value=1000> → <input id=end type=number value=2000></div><p><select id=which></select><select id=gain><option value=20>Δr ×20</option><option value=1>Реальный масштаб</option></select></p><button id=show>Сравнить</button> <button id=run>Проиграть интервал</button><p>В режиме Δr ×20 показана плоская схема с увеличенной в 20 раз разницей радиусов по сравнению с началом интервала. Золотая линия — начало, голубая — конец. Между ними три промежуточные орбиты. Для планет модель JPL применима примерно от −3000 до 3000 года.</p></dialog>
+<dialog id=jump><h2>Перейти к году</h2><input id=year type=number><button id=go>Перейти</button> <button onclick="jump.close()">Отмена</button><p>За пределами таблицы меняется только фаза на фиксированных орбитах. Историческая реконструкция там невозможна.</p></dialog>
+<dialog id=info><button style="float:right" onclick="info.close()">✕</button><h2>Управление</h2><p>Перетаскивайте небо для поворота камеры. Колесо или щипок меняют масштаб. Нажмите на название, чтобы подлететь. Пробел ставит время на паузу. Нажмите дату для перехода к году.</p><p>Поиск по английскому имени или обозначению JPL, например Titan, Apophis, 1P/Halley. Для главных объектов доступны русские названия.</p><p>Размеры и расстояния в едином масштабе. На общем плане спутники отмечены маркерами. Карты собраны из наблюдений, часть цветов усилена, пропуски в мозаиках могут быть восстановлены. При отсутствии карты показывается отдельный снимок или только положение тела. Ориентация осей и вращение иллюстративны. Земля показана в барицентре Земля–Луна.</p><p>Планеты — средние элементы с вековыми изменениями. Малые тела и спутники — приближение двух тел, плоскости спутников упрощены. Гравитационные возмущения всех тел не интегрируются.</p><p>Данные NASA JPL · <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">Планеты</a> · <a href="https://ssd.jpl.nasa.gov/sats/elem/">Спутники</a> · <a href="https://ssd.jpl.nasa.gov/sb/elem_tables.html">Малые тела</a></p><p><a href="observations/sources.html" target="_blank">Карты, снимки и лицензии</a></p><p>Текстуры <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> · CC BY 4.0, уменьшенные копии и освещение в 3D.</p></dialog>
+<style>
+#experiments{color:#ffcf88}
+#experiment{width:min(560px,96vw);max-height:90vh;overflow:auto}
+#experiment button[data-mode]{border:1px solid #ffc67855;width:100%;text-align:left;padding:14px;color:var(--gold);font-size:17px}
+#experiment span{display:block;margin-top:6px;line-height:1.55}
+#lab{position:absolute;left:3%;top:12%;pointer-events:none;max-width:290px;text-shadow:0 2px 6px black}
+#lab h2{font-size:36px;font-weight:500;letter-spacing:-1px;margin:9px 0}
+#lab output{white-space:pre-line;line-height:1.8;font-variant-numeric:tabular-nums}
+#lab p{font-size:12px}
+#transport{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);padding:14px 20px;width:min(760px,94vw)}
+#transport .row{justify-content:space-between;flex-wrap:wrap}
+#scrub{width:100%;accent-color:var(--gold);padding:0;margin:12px 0}
+#resume{background:var(--gold);color:#16121a}
+body.experiment :is(main,header,footer,#hint,#labels,#results,#center){display:none}
+@media(max-width:1250px){header{flex-wrap:wrap}header>button{padding:9px}#search{width:168px}}
+@media(max-width:720px){#lab{top:3%;max-width:95%}#lab h2{font-size:22px}#lab p{margin:4px 0}#transport{font-size:12px;padding:8px;bottom:1%}#transport button{padding:6px}}
+</style>
+<dialog id=experiment>
+<button style="float:right" onclick="experiment.close()">✕</button>
+<small>Численный эксперимент</small><h2>Гипотезы</h2>
+<button data-mode="theia">Тейя и протоземля<span>Косое сближение до первого контакта. Образование Луны и течение расплава требуют гидродинамики.</span></button>
+<p></p>
+<button data-mode="phaethon">Фаэтон между Марсом и Юпитером<span>Историческая гипотеза. В этой версии разрушение вызывает встречный удар. Причина и свойства Фаэтона неизвестны.</span></button>
+<p>Все тела каждой сцены взаимно притягиваются. Фоновые тела — Солнце, планеты и Плутон с начальными положениями на эпоху J2000. Для Тейи вместо Земли и Луны заданы два предшественника. Для Фаэтона Луна учитывается отдельно. Каталог малых тел исключён.</p>
+<p>Для Фаэтона и ударного тела заданы GM 2000 и 500 км³/с². После удара 32 равные массы стартуют на сфере радиусом 3000 км. Разлёт задан энергетической моделью, линии показывают недавние траектории относительно центра обломков.</p><p>Начальные условия заданы для эксперимента. Данные о массах современных планет взяты из <a href="https://ssd.jpl.nasa.gov/astro_par.html" target="_blank" rel="noopener">таблицы JPL</a>. Перемотка воспроизводит рассчитанные состояния.</p>
+</dialog>
+<div id=lab hidden><small id=status></small><h2 id=title></h2><output id=stats></output><p id=assumptions></p></div>
+<section id=transport hidden>
+<div class=row><b id=phase></b><span id=elapsed></span></div>
+<input type=range id=scrub min=0 step=any aria-label="Время эксперимента">
+<div class=row>
+<button id=leave>← К системе</button><button id=rewind>◀ Назад</button><button id=resume>Ⅱ Пауза</button><button id=ahead>Вперёд ▶</button>
+<select id=rate aria-label="Скорость эксперимента"><option value=".1">×0,1</option><option value=".5">×0,5</option><option selected value="1">×1</option><option value="5">×5</option></select>
+<button id=again>С начала</button></div></section>
+<script src=data.js></script><script type=module src=app.js></script>
