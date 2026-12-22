@@ -1,5 +1,10 @@
-import {describe,updateReadings} from './details.js'
-const [physical,minor,observations]=await Promise.all(['physical','minor','observations'].map(k=>fetch(k+'.json').then(r=>r.json())))
+import {describe,updateReadings} from './details.js?v=2'
+async function catalog(name){
+ const response=await fetch(name+'.json')
+ if(!response.ok)throw Error('Не удалось загрузить '+name)
+ return response.json()
+}
+const [physical,observations]=await Promise.all([catalog('physical'),catalog('observations')])
 import * as T from './three.module.min.js'
 const $=id=>document.getElementById(id), V=T.Vector3, rad=Math.PI/180, AU=149597870.7
 const scene=new T.Scene(), camera=new T.PerspectiveCamera(39,1,1e-10,1e6)
@@ -7,17 +12,31 @@ const scene=new T.Scene(), camera=new T.PerspectiveCamera(39,1,1e-10,1e6)
 const compact=matchMedia('(pointer: coarse), (max-width: 800px)').matches||navigator.maxTouchPoints>1
 const renderer=new T.WebGLRenderer({antialias:!compact,logarithmicDepthBuffer:true})
 document.body.prepend(renderer.domElement)
+const maxRatio=Math.min(devicePixelRatio,compact?1.5:2)
+let pixelRatio=maxRatio,slowFrames=0,fastFrames=0
+function adjustResolution(dt){
+ // Avoid reallocating the drawing buffer in response to a single slow texture upload.
+ slowFrames=dt>.038?slowFrames+1:0
+ fastFrames=dt<.021?fastFrames+1:0
+ let next=pixelRatio
+ if(slowFrames>=24)next=Math.max(Math.min(.75,maxRatio),pixelRatio-.25)
+ if(fastFrames>=240)next=Math.min(maxRatio,pixelRatio+.25)
+ if(next===pixelRatio)return
+ slowFrames=fastFrames=0
+ pixelRatio=next
+ renderer.setPixelRatio(next)
+}
 function resize(){
- renderer.setPixelRatio(Math.min(devicePixelRatio,compact?1.5:2))
+ renderer.setPixelRatio(pixelRatio)
  renderer.setSize(innerWidth,innerHeight)
  camera.aspect=innerWidth/innerHeight
  camera.updateProjectionMatrix()
 }
 resize();window.onresize=resize
 const loader=new T.TextureLoader()
-function texture(file){
- const tex=loader.load(file)
- tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8
+function texture(file,ready){
+ const tex=loader.load(file,ready)
+ tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=compact?2:8
  return tex
 }
 scene.background=texture(compact?'mobile/sky.jpg':'maps/8k_stars_milky_way.jpg')
@@ -25,7 +44,7 @@ scene.background.mapping=T.EquirectangularReflectionMapping
 scene.backgroundIntensity=.72
 scene.backgroundRotation.z=.55
 const stars=[]
-for(let i=0;i<18000;i++)stars.push(...new V().randomDirection().multiplyScalar(5e5).toArray())
+for(let i=0;i<(compact?6000:18000);i++)stars.push(...new V().randomDirection().multiplyScalar(5e5).toArray())
 const sky=new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(stars,3)),new T.PointsMaterial({size:1.35,sizeAttenuation:false,transparent:true,opacity:.72}))
 scene.add(sky,new T.AmbientLight(0xcedfff,.095))
 const light=new T.DirectionalLight(0xfff7ed,3.8)
@@ -39,10 +58,10 @@ function bodyTexture(media){
  const name=media.map.split('/').pop().replace(/^[28]k_/,'').replace(/\.png$/,'.jpg')
  return 'mobile/full-'+name
 }
-const previews='sun mercury venus_atmosphere earth_daymap mars jupiter saturn uranus neptune pluto moon'.split(' ').map((key,i)=>compact?'mobile/'+key+'.jpg':i===9?maps[i].map:key+'.jpg')
+const previews='sun mercury venus_atmosphere earth_daymap mars jupiter saturn uranus neptune pluto moon'.split(' ').map(key=>'mobile/'+key+'.jpg')
 const radii=[696340,2440,6052,6371,3390,69911,58232,25362,24622,1188,1737]
 const periods=[25,58.65,-243,.99727,1.026,.41354,.444,-.718,.671,-6.387,27.322]
-const sphere=new T.SphereGeometry(1,192,128)
+const sphere=new T.SphereGeometry(1,compact?96:192,compact?64:128)
 const objects=[]
 function create(name,media,radius,index){
  const file=previews[index]||(media?.map&&bodyTexture(media))
@@ -97,7 +116,11 @@ function position([a,e,i,w,n,m],E){
   if(e<1){
    const q=M-2*Math.PI*Math.round(M/(2*Math.PI))
    E=e>.8?Math.sign(q)*Math.PI:q
-   for(let j=0;j<20;j++)E-=(E-e*Math.sin(E)-q)/(1-e*Math.cos(E))
+   for(let j=0;j<20;j++){
+    const correction=(E-e*Math.sin(E)-q)/(1-e*Math.cos(E))
+    E-=correction
+    if(Math.abs(correction)<1e-12)break
+   }
   }else if(e>1){
    E=Math.abs(M)<1?Math.sign(M)*Math.cbrt(6*Math.abs(M)):Math.asinh(M/e)
    for(let j=0;j<30;j++)E-=(e*Math.sinh(E)-E-M)/(e*Math.cosh(E)-1)
@@ -105,7 +128,10 @@ function position([a,e,i,w,n,m],E){
  }
  const x=e===1?a*(1-E*E):a*((e<1?Math.cos(E):Math.cosh(E))-e)
  const y=e===1?2*a*E:Math.abs(a)*Math.sqrt(Math.abs(1-e*e))*(e<1?Math.sin(E):Math.sinh(E))
- return new V(x,0,-y).applyAxisAngle(new V(0,1,0),w*rad).applyAxisAngle(new V(1,0,0),i*rad).applyAxisAngle(new V(0,1,0),n*rad)
+ // Rotate from the orbital plane without constructing three temporary quaternions.
+ const u=x*Math.cos(w*rad)-y*Math.sin(w*rad),v=x*Math.sin(w*rad)+y*Math.cos(w*rad)
+ const z=v*Math.cos(i*rad)
+ return new V(u*Math.cos(n*rad)-z*Math.sin(n*rad),v*Math.sin(i*rad),-u*Math.sin(n*rad)-z*Math.cos(n*rad))
 }
 function satellite(o,[parent,name,epoch,a,e,w,m,i,n,P]){
  o.parent=objects[english.indexOf(parent)]
@@ -173,7 +199,7 @@ function setupFamily(o){
 const screen=new V(),eye=new V(),ray=new V()
 function renderFamily(close){
  const show=close&&family.length>0
- $('moonLabels').hidden=!show
+ if($('moonLabels').hidden===show)$('moonLabels').hidden=!show
  if(!show)return
  const center=target.group.position
  eye.subVectors(camera.position,center)
@@ -189,10 +215,11 @@ function renderFamily(close){
   ray.subVectors(p,eye)
   const t=-eye.dot(ray)/ray.lengthSq()
   const behind=t>0&&t<1&&ray.multiplyScalar(t).add(eye).lengthSq()<(target.radius/AU)**2
-  button.hidden=behind||projected.z< -1||projected.z>1||x<6||x>innerWidth-6||y<top||y>bottom||(x>card.left-8&&x<card.right+8&&y>card.top-8&&y<card.bottom+8)
-  if(button.hidden)continue
+  const hidden=behind||projected.z< -1||projected.z>1||x<6||x>innerWidth-6||y<top||y>bottom||(x>card.left-8&&x<card.right+8&&y>card.top-8&&y<card.bottom+8)
+  if(button.hidden!==hidden)button.hidden=hidden
+  if(hidden)continue
   const showName=taken.length<10&&x<innerWidth-110&&!taken.some(([u,v])=>Math.abs(u-x)<100&&Math.abs(v-y)<23)
-  label.hidden=!showName
+  if(label.hidden===showName)label.hidden=!showName
   if(showName)taken.push([x,y])
   const pixels=radius*innerHeight/(Math.tan(camera.fov*rad/2)*p.distanceTo(eye))
   button.style.cssText='left:'+x+'px;top:'+y+'px;--dia:'+Math.max(5,pixels)+'px'
@@ -258,7 +285,7 @@ function info(){
  $('kind').textContent=overview?'Гелиоцентрический вид':i===0?'Звезда':o.parent?'Спутник · '+o.parent.name:i===9?'Карликовая планета':i>10?o.type:['','','','Каменистая планета','','Газовый гигант','Газовый гигант','Ледяной гигант','Ледяной гигант'][i]||'Каменистая планета'
  document.querySelector('h1').textContent=overview?'':o.name
  if(!overview){
-  describe(o,o.key||english[i]||o.name,physical,minor,i?elements(o,d):null)
+  describe(o,o.key||english[i]||o.name,physical,i?elements(o,d):null)
   const panel=$('observation')
   panel.replaceChildren()
   if(!o.mesh.visible){
@@ -285,9 +312,10 @@ function focus(o,wide=false){
  yaw=o.index?Math.atan2(-v.x,-v.z)+.68:0;pitch=wide?.85:o===saturn?(Math.sin(yaw)>0?.23:.62):.28
  zoom=wide?139:o.radius/AU*(o===saturn?6.6:5.25)*Math.max(1,1.45/camera.aspect)
  for(const x of objects)if(x!==o&&x.high){x.high.dispose();x.high=null;x.mesh.material.map=x.base}
- if(!wide&&o.index<11&&(compact||o.index!==9)&&!o.high){
-  o.high=texture(bodyTexture(o.media))
-  o.mesh.material.map=o.high
+ if(!wide&&o.index<11&&!o.high){
+  // Keep the preview on screen until the full texture is actually decoded.
+  const next=texture(bodyTexture(o.media),()=>{if(o.high===next)o.mesh.material.map=next})
+  o.high=next
  }
  setupFamily(o);info();rebuild()
 }
@@ -302,30 +330,39 @@ const beltButton=document.createElement('button')
 beltButton.innerHTML='<i style="background:radial-gradient(ellipse,transparent 30%,#c3996c 36%,transparent 42%,#ead4ad 49%,transparent 57%);transform:rotate(-25deg) scaleY(.65);box-shadow:none"></i>Пояс'
 beltButton.title='Главный пояс астероидов'
 document.querySelector('nav').insertBefore(beltButton,document.querySelector('nav').children[5])
-const beltRows=await fetch('belt.json').then(r=>r.json())
-const beltData=beltRows.map((row,j)=>{
- const [,a,e,,, ,m,epoch]=row
- const l=row.slice(1,7)
- // Basis vectors for eccentric anomaly in each asteroid's own orbital plane.
- const x=position(l,0).multiplyScalar(1/(1-e))
- const y=position(l,Math.PI/2).addScaledVector(x,e)
- return {x,y,e,m:m*rad,epoch,rate:rad*.9856076686/a**1.5}
-})
-const points=new T.Float32BufferAttribute(new Float32Array(3*beltRows.length),3)
-const belt=new T.Points(new T.BufferGeometry().setAttribute('position',points),new T.PointsMaterial({color:0xffd5a1,sizeAttenuation:false,transparent:true,opacity:.76}))
-belt.frustumCulled=false
-scene.add(belt)
+let beltRows,beltData,points,belt,beltRequest,beltFailed=false,lastBeltUpdate=-Infinity
+async function loadBelt(){
+ beltRows=await catalog('belt')
+ beltData=beltRows.map(row=>{
+  const [,a,e,,, ,m,epoch]=row
+  const l=row.slice(1,7)
+  // Basis vectors for eccentric anomaly in each asteroid's own orbital plane.
+  const x=position(l,0).multiplyScalar(1/(1-e))
+  const y=position(l,Math.PI/2).addScaledVector(x,e)
+  return {x,y,e,m:m*rad,epoch,rate:rad*.9856076686/a**1.5}
+ })
+ points=new T.Float32BufferAttribute(new Float32Array(3*beltRows.length),3)
+ belt=new T.Points(new T.BufferGeometry().setAttribute('position',points),new T.PointsMaterial({color:0xffd5a1,sizeAttenuation:false,transparent:true,opacity:.76}))
+ belt.frustumCulled=false
+ scene.add(belt)
+}
 let inBelt=false,lastBelt=Infinity,press
 const pick=new V()
 const tip=document.createElement('span')
 tip.style.cssText='position:fixed;pointer-events:none;background:#101624ee;padding:7px 10px;border-radius:8px;color:#ffda99'
 document.body.append(tip);tip.hidden=true
-function updateBelt(close){
- belt.visible=!comparison&&!close&&(inBelt||dist>1&&dist<180)
+function updateBelt(close,now){
+ const show=!comparison&&!close&&(inBelt||dist>1&&dist<180&&zoom>1)
+ if(!belt){
+  if(show)beltRequest??=loadBelt().catch(()=>{beltFailed=true})
+  return
+ }
+ belt.visible=show
  if(!belt.visible)return
  belt.material.size=inBelt?2.3:1.15
  belt.material.opacity=inBelt?.78:Math.min(.48,8/dist)
- if(Math.abs(d-lastBelt)<.002)return
+ if(Math.abs(d-lastBelt)<.002||(playing&&now-lastBeltUpdate<32))return
+ lastBeltUpdate=now
  lastBelt=d
  for(let j=0;j<beltData.length;j++){
   const {x,y,e,m,epoch,rate}=beltData[j],M=(m+(d-epoch)*rate)%(2*Math.PI)
@@ -337,6 +374,7 @@ function updateBelt(close){
  points.needsUpdate=true
 }
 function nearest(e){
+ if(!belt?.visible)return -1
  let best=81,index=-1
  for(let j=0;j<points.count;j++){
   pick.fromBufferAttribute(points,j).project(camera)
@@ -348,6 +386,7 @@ function nearest(e){
  return index
 }
 function showBelt(){
+ if(beltFailed){beltRequest=null;beltFailed=false}
  focus(objects[0],true);inBelt=true
  pitch=1.16;zoom=16*Math.max(1,1/camera.aspect)
  beltButton.classList.add('on')
@@ -423,14 +462,14 @@ function interval(run){
  else{play(false);comparison={a,b,list,gain:+$('gain').value};rebuild()}
 }
 $('show').onclick=()=>interval(false);$('run').onclick=()=>interval(true)
-function selectMinor([name,a,e,i,w,n,m,epoch,k]){
+function selectMinor([name,a,e,i,w,n,m,epoch,k,properties]){
    const designation=k===0?name.split(' ')[0]:k===2?name.split('/')[0].replace(/\s*\(.*/, ''):name
    if(designation==='134340')return focus(objects[9])
    const label=k===2?name.split('/')[1]:name.split(' ').at(-1)
    const key=label?.toLowerCase()
    const r=({ceres:470,eris:1163,makemake:715,haumea:780})[key]
-   const o=custom(name,physical[label]?.[0]/2||minor[designation]?.[0]/2||r||(({apophis:.17,vesta:263,pallas:256,juno:117})[key]||5),observations[designation.toLowerCase()])
-   o.key=label;o.designation=designation;o.comet=k===2
+   const o=custom(name,physical[label]?.[0]/2||properties?.[0]/2||r||(({apophis:.17,vesta:263,pallas:256,juno:117})[key]||5),observations[designation.toLowerCase()])
+   o.properties=properties;o.key=label;o.designation=designation;o.comet=k===2
    o.el=[a,e,i,w,n,m,epoch,.9856076686/Math.abs(a)**1.5/(e===1?Math.SQRT2:1)]
    o.type=k===2?'Комета':r?'Карликовая планета':'Астероид'
    focus(o)
@@ -486,18 +525,26 @@ $('search').oninput=()=>{
  },250)
 }
 canvas.addEventListener('pointerdown',()=>{$('results').replaceChildren();$('search').value=''})
-let last=performance.now()
+const dates=[undefined,'short'].map(era=>new Intl.DateTimeFormat('ru',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC',era}))
+let last=performance.now(),lastMinute,lastFamily=-Infinity
 function frame(now){
+ const idle=!playing&&!experimentView&&!pointers.size&&travel.lengthSq()===0&&Math.abs(dist-zoom)<zoom*1e-4
+ if(idle&&now-last<90){requestAnimationFrame(frame);return}
  const dt=Math.min(.5,(now-last)/1000);last=now
+ if(!idle)adjustResolution(dt)
  if(experimentView){experimentView.draw(renderer,dt,yaw,pitch);requestAnimationFrame(frame);return}
  if(playing){if(comparison)focus(objects[0],true);d+=dt*dir*Number($('speed').value)}
  if(stopAt!=null&&(d-stopAt)*dir>=0){d=stopAt;stopAt=null;play(false)}
- const date=new Date((d+10957.5)*86400000)
- $('date').textContent=isNaN(date)?Math.floor(d/365.25+2000)+' г.':date.toLocaleString('ru',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC',era:date.getUTCFullYear()<1?'short':undefined})+' UTC'
+ const minute=Math.floor(d*1440)
+ if(minute!==lastMinute){
+  lastMinute=minute
+  const date=new Date((d+10957.5)*86400000)
+  $('date').textContent=isNaN(date)?Math.floor(d/365.25+2000)+' г.':dates[Number(date.getUTCFullYear()<1)].format(date)+' UTC'
+ }
  const outside=t=>t< -1826250||t>365615
- $('hint').textContent=(comparison?'Δr ×'+comparison.gain+'  ·  '+Math.round(2000+comparison.a/365.25)+' → '+Math.round(2000+comparison.b/365.25)+' г.  ·  '+comparison.list.map(o=>o.name+' Δe '+(elements(o,comparison.b)[1]-elements(o,comparison.a)[1]).toFixed(6)).join('  ·  '):'')+((outside(d)||comparison&&outside(comparison.b))?'  Условное движение за пределами модели JPL. Прошлое не восстановлено.':'')
+ let hint=(comparison?'Δr ×'+comparison.gain+'  ·  '+Math.round(2000+comparison.a/365.25)+' → '+Math.round(2000+comparison.b/365.25)+' г.  ·  '+comparison.list.map(o=>o.name+' Δe '+(elements(o,comparison.b)[1]-elements(o,comparison.a)[1]).toFixed(6)).join('  ·  '):'')+((outside(d)||comparison&&outside(comparison.b))?'  Условное движение за пределами модели JPL. Прошлое не восстановлено.':'')
  updatePositions()
- if(!comparison&&Math.abs(lastOrbit-d)>3652)rebuild()
+ if(!comparison&&orbit&&Math.abs(lastOrbit-d)>3652)rebuild()
  lines.visible=orbit
 
  travel.multiplyScalar(Math.exp(-dt*17))
@@ -505,15 +552,17 @@ function frame(now){
  aim.copy(target.group.position).add(travel)
  dist+=(1-Math.exp(-dt*13))*(zoom-dist)
  const close=!overview&&dist<Math.max(familyRange,target.radius/AU*30)
- if(close&&target.index&&now-readingsAt>150){
+ if(close&&target.index&&now-readingsAt>150&&$('facts').getClientRects().length){
   updateReadings(target,elements(target,d));readingsAt=now
  }
- updateBelt(close)
- if(inBelt)$('hint').textContent='Главный пояс · 11 118 тел из каталога JPL · Нажмите на точку для подлёта. '+$('hint').textContent
+ updateBelt(close,now)
+ if(inBelt)hint=beltFailed?'Не удалось загрузить пояс. Нажмите «Пояс» ещё раз.':belt?'Главный пояс · 11 118 тел из каталога JPL · Нажмите на точку для подлёта. '+hint:'Загрузка пояса…'
+ if($('hint').textContent!==hint)$('hint').textContent=hint
  if(!close&&document.body.dataset.panel==='about')mobilePanel('')
- $('about').hidden=!close
- $('description').hidden=!close
- $('observation').hidden=!close||target.mesh.visible
+ if($('about').hidden===close)$('about').hidden=!close
+ if($('description').hidden===close)$('description').hidden=!close
+ const hidePhoto=!close||target.mesh.visible
+ if($('observation').hidden!==hidePhoto)$('observation').hidden=hidePhoto
  camera.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(dist).add(aim)
  camera.lookAt(aim)
  camera.setViewOffset(innerWidth,innerHeight,close&&innerWidth>800?-innerWidth*.105:0,innerHeight*.055,innerWidth,innerHeight)
@@ -521,14 +570,18 @@ function frame(now){
  sky.position.copy(camera.position)
  light.position.copy(target.group.position).normalize().negate()
  if(!target.index)light.position.set(1,1,1)
- renderFamily(close)
+ if(!close||pointers.size||now-lastFamily>=32){
+  renderFamily(close)
+  lastFamily=now
+ }
  for(const o of objects)if(o.parent)o.group.visible=!(close&&target===o.parent)
  const taken=[]
  for(const o of objects){
+  if(close){if(!o.label.hidden)o.label.hidden=true;continue}
   const pos=o.group.position.clone().project(camera)
   const x=(pos.x+1)*innerWidth/2,y=(1-pos.y)*innerHeight/2
   const visible=!close&&pos.z<1&&pos.z> -1&&x>0&&x<innerWidth-45&&y>95&&y<innerHeight-172&&!taken.some(([u,v])=>Math.abs(x-u)<73&&Math.abs(y-v)<23)&&(!comparison||comparison.list.includes(o)||!o.index)
-  o.label.hidden=!visible
+  if(o.label.hidden===visible)o.label.hidden=!visible
   if(visible){taken.push([x,y]);o.label.style.left=x+'px';o.label.style.top=y+'px'}
  }
  for(const l of lines.children){

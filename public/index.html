@@ -1,4 +1,34 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon href="data:,"><title>Космоскоп · Солнечная система</title>
+<!doctype html>
+<html lang="ru" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Космоскоп — интерактивная 3D-модель Солнечной системы</title>
+<meta name="description" content="Подлетайте к планетам и спутникам, исследуйте пояс астероидов и перематывайте время, чтобы увидеть, как меняются орбиты. Прямо в браузере.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#030610">
+<link rel="canonical" href="https://xn--j1aafhbbhlc.xn--p1ai/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="modulepreload" href="/three.module.min.js">
+<link rel="modulepreload" href="/app.js">
+<link rel="preload" href="/mobile/saturn.jpg" as="image" fetchpriority="high">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Космоскоп">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://xn--j1aafhbbhlc.xn--p1ai/">
+<meta property="og:title" content="Космоскоп — интерактивная 3D-модель Солнечной системы">
+<meta property="og:description" content="Подлетайте к планетам и спутникам, исследуйте пояс астероидов и перематывайте время, чтобы увидеть, как меняются орбиты. Прямо в браузере.">
+<meta property="og:image" content="https://xn--j1aafhbbhlc.xn--p1ai/kosmoskop.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Космоскоп — Сатурн с кольцами на фоне звёздного неба">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Космоскоп — интерактивная 3D-модель Солнечной системы">
+<meta name="twitter:description" content="Подлетайте к планетам и спутникам, исследуйте пояс астероидов и перематывайте время, чтобы увидеть, как меняются орбиты. Прямо в браузере.">
+<meta name="twitter:image" content="https://xn--j1aafhbbhlc.xn--p1ai/kosmoskop.jpg">
+<meta name="twitter:image:alt" content="Космоскоп — Сатурн с кольцами на фоне звёздного неба">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Космоскоп", "alternateName": "Kosmoskop", "description": "Подлетайте к планетам и спутникам, исследуйте пояс астероидов и перематывайте время, чтобы увидеть, как меняются орбиты. Прямо в браузере.", "url": "https://xn--j1aafhbbhlc.xn--p1ai/", "image": "https://xn--j1aafhbbhlc.xn--p1ai/kosmoskop.jpg", "inLanguage": "ru", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "WebGL 2, JavaScript", "isAccessibleForFree": true}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#030610;color:#f4f6ff;font:14px -apple-system,BlinkMacSystemFont,Arial;overflow:hidden;--gold:#ffcf88;--line:#ffffff24}canvas,#labels{position:fixed;inset:0;touch-action:none}#labels{pointer-events:none}button,input,select{font:inherit;color:inherit;background:transparent;border:0;border-radius:10px;padding:10px;cursor:pointer}button:hover,select:hover,.on{background:#ffffff14;color:var(--gold)}option{background:#121822}input{cursor:text;background:#ffffff0b;min-width:0}header,footer,.row,nav{display:flex;align-items:center;gap:10px}header,footer,aside,main,#labels button,#results,#hint{position:absolute}header{inset:24px 3% auto}strong{font-size:17px;letter-spacing:5px;margin-right:auto;display:flex;align-items:center;gap:14px}svg{vertical-align:middle}section,header>button,#search,aside,footer,#results,dialog{background:#0b111deb;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px #0004;color:white}header>button,#search{border-radius:30px;padding:12px 18px}#search{width:242px}#results{right:3%;top:80px;width:320px;max-height:60vh;overflow:auto;z-index:5}#results button{display:block;width:100%;text-align:left}#results:empty{display:none}main{left:5%;top:29%;pointer-events:none}h1{font-size:clamp(44px,5.6vw,94px);font-weight:500;letter-spacing:-.05em;margin:12px 0 26px;max-width:38vw;overflow-wrap:anywhere}small,b{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}p{color:#abb6c9;line-height:1.55}#facts{border-left:1px solid #ffc67888;padding-left:17px;line-height:1.7;font-size:17px}span{color:#a7b3c5;font-size:13px}aside{right:3%;top:38%;display:grid;padding:4px}aside button{font-size:21px;width:42px}footer{bottom:22px;left:50%;transform:translateX(-50%);flex-direction:column;padding:10px 20px;width:min(940px,94%);gap:6px;border-radius:24px}nav{width:100%;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;overflow-x:auto;overflow-y:hidden}
 nav::-webkit-scrollbar{height:4px}
@@ -62,7 +92,8 @@ body.experiment #observation{display:none}
  main.folded #family:not(:empty){display:flex}
 }
 </style>
-<body><div id=observation hidden></div><div id=moonLabels></div><div id=labels></div>
+</head>
+<body><noscript><article style="position:fixed;inset:0;z-index:20;background:#030610;padding:8vw;overflow:auto"><h1>Космоскоп — интерактивная 3D-модель Солнечной системы</h1><p>Подлетайте к планетам и спутникам, исследуйте пояс астероидов и перематывайте время, чтобы увидеть, как меняются орбиты. Прямо в браузере.</p><p>Для запуска включите JavaScript в браузере с поддержкой WebGL 2.</p></article></noscript><div id=observation hidden></div><div id=moonLabels></div><div id=labels></div>
 <header><strong><svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="#ffcf88" stroke-width="1.6"><circle cx="22" cy="22" r="14"/><ellipse cx="22" cy="22" rx="22" ry="6" transform="rotate(-35 22 22)"/><circle cx="37" cy="10" r="3" fill="#ffcf88"/></svg>КОСМОСКОП</strong>
 <button id=experiments>✧　Гипотезы</button><button id=overview>◎　Вся система</button><button id=paths class=on>◌　Орбиты</button><button id=compare>Сравнить орбиты</button><input id=search placeholder="⌕　Поиск по каталогу" autocomplete=off><button id=help>?</button></header>
 <div id=results></div><div id=hint></div>
@@ -74,7 +105,7 @@ body.experiment #observation{display:none}
 </div></footer>
 <dialog id=panel><button style="float:right" onclick="panel.close()">✕</button><h2>Интервал</h2><p>Годы по астрономической нумерации. Год 0 соответствует 1 году до н. э.</p><div class=row><input id=start type=number value=1000> → <input id=end type=number value=2000></div><p><select id=which></select><select id=gain><option value=20>Δr ×20</option><option value=1>Реальный масштаб</option></select></p><button id=show>Сравнить</button> <button id=run>Проиграть интервал</button><p>В режиме Δr ×20 показана плоская схема с увеличенной в 20 раз разницей радиусов по сравнению с началом интервала. Золотая линия — начало, голубая — конец. Между ними три промежуточные орбиты. Для планет модель JPL применима примерно от −3000 до 3000 года.</p></dialog>
 <dialog id=jump><h2>Перейти к году</h2><input id=year type=number><button id=go>Перейти</button> <button onclick="jump.close()">Отмена</button><p>За пределами таблицы меняется только фаза на фиксированных орбитах. Историческая реконструкция там невозможна.</p></dialog>
-<dialog id=info><button style="float:right" onclick="info.close()">✕</button><h2>Управление</h2><p>Перетаскивайте небо для поворота камеры. Колесо или щипок меняют масштаб. Нажмите на название, чтобы подлететь. Пробел ставит время на паузу. Нажмите дату для перехода к году.</p><p>Поиск по английскому имени или обозначению JPL, например Titan, Apophis, 1P/Halley. Для главных объектов доступны русские названия.</p><p>Размеры и расстояния в едином масштабе. На общем плане спутники отмечены маркерами. Карты собраны из наблюдений, часть цветов усилена, пропуски в мозаиках могут быть восстановлены. При отсутствии карты показывается отдельный снимок или только положение тела. Ориентация осей и вращение иллюстративны. Земля показана в барицентре Земля–Луна.</p><p>Планеты — средние элементы с вековыми изменениями. Малые тела и спутники — приближение двух тел, плоскости спутников упрощены. Гравитационные возмущения всех тел не интегрируются.</p><p>Данные NASA JPL · <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">Планеты</a> · <a href="https://ssd.jpl.nasa.gov/sats/elem/">Спутники</a> · <a href="https://ssd.jpl.nasa.gov/sb/elem_tables.html">Малые тела</a></p><p><a href="observations/sources.html" target="_blank">Карты, снимки и лицензии</a></p><p>Текстуры <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> · CC BY 4.0, уменьшенные копии и освещение в 3D.</p></dialog>
+<dialog id=info><button style="float:right" onclick="info.close()">✕</button><h2>Космоскоп</h2><p>Подлетайте к планетам и спутникам, исследуйте пояс астероидов и перематывайте время, чтобы увидеть, как меняются орбиты. Прямо в браузере.</p><h3>Управление</h3><p>Перетаскивайте небо для поворота камеры. Колесо или щипок меняют масштаб. Нажмите на название, чтобы подлететь. Пробел ставит время на паузу. Нажмите дату для перехода к году.</p><p>Поиск по английскому имени или обозначению JPL, например Titan, Apophis, 1P/Halley. Для главных объектов доступны русские названия.</p><p>Размеры и расстояния в едином масштабе. На общем плане спутники отмечены маркерами. Карты собраны из наблюдений, часть цветов усилена, пропуски в мозаиках могут быть восстановлены. При отсутствии карты показывается отдельный снимок или только положение тела. Ориентация осей и вращение иллюстративны. Земля показана в барицентре Земля–Луна.</p><p>Планеты — средние элементы с вековыми изменениями. Малые тела и спутники — приближение двух тел, плоскости спутников упрощены. Гравитационные возмущения всех тел не интегрируются.</p><p>Данные NASA JPL · <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">Планеты</a> · <a href="https://ssd.jpl.nasa.gov/sats/elem/">Спутники</a> · <a href="https://ssd.jpl.nasa.gov/sb/elem_tables.html">Малые тела</a></p><p><a href="observations/sources.html" target="_blank">Карты, снимки и лицензии</a></p><p>Текстуры <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> · CC BY 4.0, уменьшенные копии и освещение в 3D.</p></dialog>
 <style>
 #experiments{color:#ffcf88}
 #experiment{width:min(560px,96vw);max-height:90vh;overflow:auto}
@@ -109,4 +140,4 @@ body.experiment :is(main,header,footer,#hint,#labels,#results,#center){display:n
 <button id=leave>← К системе</button><button id=rewind>◀ Назад</button><button id=resume>Ⅱ Пауза</button><button id=ahead>Вперёд ▶</button>
 <select id=rate aria-label="Скорость эксперимента"><option value=".1">×0,1</option><option value=".5">×0,5</option><option selected value="1">×1</option><option value="5">×5</option></select>
 <button id=again>С начала</button></div></section>
-<script src=data.js></script><script type=module src=app.js></script>
+<script src=data.js defer></script><script type=module src=app.js></script>
