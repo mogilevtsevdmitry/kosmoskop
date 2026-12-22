@@ -41,7 +41,7 @@ export function playback({frames,contact,duration},ra,rb,sky){
   toggle:()=>$('resume').click(),
   scale:f=>zoom=Math.max(.4,Math.min(10,zoom*f)),
   dispose(){for(const line of tracks){line.geometry.dispose();line.material.dispose()}geometry.dispose();stone.dispose();materials.forEach(m=>m.dispose())},
-  draw(renderer,dt,yaw,pitch){
+  draw(renderer,dt,yaw,pitch,width,height,immersive){
    if(playing){
     seek(t+sign*dt*duration/28*Number($('rate').value))
     if(t===duration||t===0)play(false)
@@ -65,11 +65,11 @@ export function playback({frames,contact,duration},ra,rb,sky){
     if(m.visible)m.position.copy(points[split?j-2:j]).sub(center)
    })
    const span=Math.max(...points.map(p=>p.distanceTo(center)))+ra
-   const aspect=innerWidth/innerHeight
+   const aspect=width/height
    camera.aspect=aspect
    camera.position.setFromSphericalCoords(span*4*zoom*Math.max(1,1.3/aspect),Math.PI/2-pitch,yaw)
    camera.lookAt(0,0,0)
-   camera.setViewOffset(innerWidth,innerHeight,innerWidth>850?-innerWidth*.1:0,innerWidth>850?innerHeight*.04:0,innerWidth,innerHeight)
+   camera.setViewOffset(width,height,!immersive&&width>850?-width*.1:0,!immersive&&width>850?height*.04:0,width,height)
    light.position.copy(center).normalize().negate()
    renderer.render(scene,camera)
    $('phase').textContent=split?'Разлёт обломков':t===contact?'Первый контакт':'Сближение'
