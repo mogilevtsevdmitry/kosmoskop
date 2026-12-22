@@ -233,6 +233,13 @@ function updatePositions(){
   o.mesh.rotation.y=(d%(periods[o.index]||1))*2*Math.PI/(periods[o.index]||1)
  }
 }
+function mobilePanel(id){
+ document.body.dataset.panel=id
+ for(const button of $('mobileBar').children)button.setAttribute('aria-expanded',String(button.id===id))
+}
+for(const button of $('mobileBar').children){
+ button.onclick=()=>mobilePanel(document.body.dataset.panel===button.id?'':button.id)
+}
 $('fold').onclick=()=>{
  const folded=document.querySelector('main').classList.toggle('folded')
  $('fold').setAttribute('aria-expanded',String(!folded))
@@ -261,6 +268,8 @@ function info(){
  document.querySelectorAll('nav button[data-index]').forEach((b,j)=>b.classList.toggle('on',j===i&&!overview))
 }
 function focus(o,wide=false){
+ if(document.body.dataset.panel==='controls'||wide)mobilePanel('')
+ $('about').querySelector('span').textContent=o.name
  comparison=null;overview=wide;target=o
  inBelt=false;beltButton.classList.remove('on');tip.hidden=true;renderer.domElement.style.cursor=''
  updatePositions()
@@ -383,7 +392,7 @@ function direction(sign){
 $('play').onclick=()=>play(!playing)
 $('back').onclick=()=>{stopAt=null;direction(-1)}
 $('forward').onclick=()=>{stopAt=null;direction(1)}
-window.onkeydown=e=>{if(e.code==='Space'&&!document.querySelector('dialog[open]')&&!['INPUT','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();experimentView?experimentView.toggle():$('play').click()}}
+window.onkeydown=e=>{if(e.code==='Space'&&!document.querySelector('dialog[open]')&&!['INPUT','SELECT'].includes(document.activeElement.tagName)&&!$('mobileBar').contains(document.activeElement)){e.preventDefault();experimentView?experimentView.toggle():$('play').click()}}
 function reset(t){d=t;stopAt=null;if(comparison)focus(objects[0],true)}
 $('now').onclick=()=>{reset(today());$('speed').selectedIndex=0;direction(1)}
 let anchor
@@ -494,7 +503,9 @@ function frame(now){
  }
  updateBelt(close)
  if(inBelt)$('hint').textContent='Главный пояс · 11 118 тел из каталога JPL · Нажмите на точку для подлёта. '+$('hint').textContent
- document.querySelector('main').hidden=!close
+ if(!close&&document.body.dataset.panel==='about')mobilePanel('')
+ $('about').hidden=!close
+ $('description').hidden=!close
  $('observation').hidden=!close||target.mesh.visible
  camera.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(dist).add(aim)
  camera.lookAt(aim)
