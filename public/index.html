@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://xn--j1aafhbbhlc.xn--p1ai/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="modulepreload" href="/three.module.min.js">
-<link rel="modulepreload" href="/app.js?v=3">
+<link rel="modulepreload" href="/app.js?v=4">
 <link rel="preload" href="/mobile/saturn.jpg" as="image" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Космоскоп">
@@ -32,7 +32,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#030610;color:#f4f6ff;font:14px -apple-system,BlinkMacSystemFont,Arial;overflow:hidden;--gold:#ffcf88;--line:#ffffff24}canvas,#labels{position:fixed;inset:0;touch-action:none}
 canvas{width:100%;height:100vh;height:100dvh}
-body.immersive :is(header,main,footer,#lab,#transport,#results,#labels,#moonLabels,#hint,#observation p,aside button:not(#full)){display:none}
+body.immersive :is(header,main,footer,#lab,#transport,#results,#labels,#hint,#observation p,aside button:not(#full)){display:none}
 body.immersive aside{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));padding:0;transform:none;border-radius:50%;background:#0b111dab;z-index:6}
 body.immersive #full{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
 body.immersive #observation{left:50%;top:50%;max-width:95vw}
@@ -149,4 +149,4 @@ body.experiment :is(main,header,footer,#hint,#labels,#results,#center){display:n
 <button id=leave>← К системе</button><button id=rewind>◀ Назад</button><button id=resume>Ⅱ Пауза</button><button id=ahead>Вперёд ▶</button>
 <select id=rate aria-label="Скорость эксперимента"><option value=".1">×0,1</option><option value=".5">×0,5</option><option selected value="1">×1</option><option value="5">×5</option></select>
 <button id=again>С начала</button></div></section>
-<script src=data.js defer></script><script type=module src=app.js?v=3></script>
+<script src=data.js defer></script><script type=module src=app.js?v=4></script>
