@@ -186,7 +186,9 @@ function setupFamily(o){
  const extent=Math.max(...major.map(row=>+row[3]*(1+Number(row[4]))))/AU
  familyRange=Math.max(30*o.radius/AU,extent*12)
  const overviewButton=control('◎  Спутники · '+rows.length,()=>{
-  zoom=extent*5.2*Math.max(1,1.3/camera.aspect);pitch=1.13
+  zoom=extent*5.2*Math.max(1,1.3/camera.aspect)
+  familyRange=Math.max(familyRange,zoom*1.1)
+  pitch=1.13
  })
  overviewButton.title='Показать орбиты крупных спутников'
  const list=document.createElement('select')
@@ -217,9 +219,9 @@ function renderFamily(close){
  const center=target.group.position
  eye.subVectors(camera.position,center)
  const taken=[]
- const top=document.querySelector('header').getBoundingClientRect().bottom+12
- const bottom=document.querySelector('footer').getBoundingClientRect().top-12
- const card=document.querySelector('main').getBoundingClientRect()
+ const top=immersive?12:document.querySelector('header').getBoundingClientRect().bottom+12
+ const bottom=immersive?height-12:document.querySelector('footer').getBoundingClientRect().top-12
+ const card=(immersive?$('full'):$('description')).getBoundingClientRect()
  for(const moon of family){
   const p=moonPoint(moon,position(elements(moon,d)))
   const {button,label,radius}=moon
@@ -231,7 +233,7 @@ function renderFamily(close){
   const hidden=behind||projected.z< -1||projected.z>1||x<6||x>width-6||y<top||y>bottom||(x>card.left-8&&x<card.right+8&&y>card.top-8&&y<card.bottom+8)
   if(button.hidden!==hidden)button.hidden=hidden
   if(hidden)continue
-  const showName=taken.length<10&&x<width-110&&!taken.some(([u,v])=>Math.abs(u-x)<100&&Math.abs(v-y)<23)
+  const showName=!(immersive&&y<card.bottom+12&&x>card.left-110)&&taken.length<10&&x<width-110&&!taken.some(([u,v])=>Math.abs(u-x)<100&&Math.abs(v-y)<23)
   if(label.hidden===showName)label.hidden=!showName
   if(showName)taken.push([x,y])
   const pixels=radius*height/(Math.tan(camera.fov*rad/2)*p.distanceTo(eye))
@@ -579,7 +581,7 @@ function frame(now){
  aim.copy(target.group.position).add(travel)
  dist+=(1-Math.exp(-dt*13))*(zoom-dist)
  const close=!overview&&dist<Math.max(familyRange,target.radius/AU*30)
- lines.visible=orbit&&!(immersive&&close)
+ lines.visible=orbit
  if(close&&target.index&&now-readingsAt>150&&$('facts').getClientRects().length){
   updateReadings(target,elements(target,d));readingsAt=now
  }
@@ -591,7 +593,7 @@ function frame(now){
  if($('description').hidden===close)$('description').hidden=!close
  const hidePhoto=!close||target.mesh.visible
  if($('observation').hidden!==hidePhoto)$('observation').hidden=hidePhoto
- const distance=immersive&&close&&compact?Math.max(target.radius/AU*1.08,dist*(target===saturn?.83:.62)):dist
+ const distance=immersive&&close&&compact&&!family.length?Math.max(target.radius/AU*1.08,dist*.62):dist
  camera.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(distance).add(aim)
  camera.lookAt(aim)
  camera.setViewOffset(width,height,!immersive&&close&&width>800?-width*.105:0,immersive?0:height*.055,width,height)
@@ -599,7 +601,7 @@ function frame(now){
  sky.position.copy(camera.position)
  light.position.copy(target.group.position).normalize().negate()
  if(!target.index)light.position.set(1,1,1)
- if(!immersive&&(!close||pointers.size||now-lastFamily>=32)){
+ if(!close||pointers.size||now-lastFamily>=32){
   renderFamily(close)
   lastFamily=now
  }
