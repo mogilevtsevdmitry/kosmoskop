@@ -468,7 +468,7 @@ function direction(sign){
 $('play').onclick=()=>play(!playing)
 $('back').onclick=()=>{stopAt=null;direction(-1)}
 $('forward').onclick=()=>{stopAt=null;direction(1)}
-window.onkeydown=e=>{if(e.code==='Space'&&!document.querySelector('dialog[open]')&&!['INPUT','SELECT'].includes(document.activeElement.tagName)&&document.activeElement!==$('full')&&!$('mobileBar').contains(document.activeElement)){e.preventDefault();$('play').click()}}
+window.onkeydown=e=>{if(e.code==='Space'&&!document.querySelector('dialog[open]')&&!['INPUT','SELECT'].includes(document.activeElement.tagName)&&document.activeElement!==$('full')&&document.activeElement!==$('music-toggle')&&!$('mobileBar').contains(document.activeElement)){e.preventDefault();$('play').click()}}
 function reset(t){d=t;stopAt=null;if(comparison)focus(objects[0],true)}
 $('now').onclick=()=>{reset(today());$('speed').selectedIndex=0;direction(1)}
 let anchor
