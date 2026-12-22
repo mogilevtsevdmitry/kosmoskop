@@ -410,7 +410,7 @@ beltButton.onclick=showBelt
 canvas.addEventListener('pointerdown',e=>{press=[e.clientX,e.clientY];tip.hidden=true})
 canvas.addEventListener('pointermove',e=>{
  tip.hidden=true
- if(immersive||!inBelt||experimentView||e.buttons)return
+ if(immersive||!inBelt||e.buttons)return
  const j=nearest(e)
  canvas.style.cursor=j>=0?'pointer':'grab'
  if(j<0)return
@@ -420,14 +420,14 @@ canvas.addEventListener('pointermove',e=>{
 })
 canvas.addEventListener('pointerleave',()=>tip.hidden=true)
 canvas.addEventListener('click',e=>{
- if(immersive||!inBelt||experimentView||!press||Math.hypot(e.clientX-press[0],e.clientY-press[1])>5)return
+ if(immersive||!inBelt||!press||Math.hypot(e.clientX-press[0],e.clientY-press[1])>5)return
  const j=nearest(e)
  if(j>=0)selectMinor(beltRows[j])
 })
 
 focus(saturn);travel.set(0,0,0);aim.copy(target.group.position);dist=zoom
 
-function scale(f){if(experimentView)return experimentView.scale(f);zoom=Math.max(target.radius/AU*1.08,Math.min(1e5,zoom*f))}
+function scale(f){zoom=Math.max(target.radius/AU*1.08,Math.min(1e5,zoom*f))}
 canvas.onwheel=e=>scale(Math.exp(e.deltaY*.002))
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e)}
 canvas.onpointerup=canvas.onpointercancel=e=>pointers.delete(e.pointerId)
@@ -468,7 +468,7 @@ function direction(sign){
 $('play').onclick=()=>play(!playing)
 $('back').onclick=()=>{stopAt=null;direction(-1)}
 $('forward').onclick=()=>{stopAt=null;direction(1)}
-window.onkeydown=e=>{if(e.code==='Space'&&!document.querySelector('dialog[open]')&&!['INPUT','SELECT'].includes(document.activeElement.tagName)&&document.activeElement!==$('full')&&!$('mobileBar').contains(document.activeElement)){e.preventDefault();experimentView?experimentView.toggle():$('play').click()}}
+window.onkeydown=e=>{if(e.code==='Space'&&!document.querySelector('dialog[open]')&&!['INPUT','SELECT'].includes(document.activeElement.tagName)&&document.activeElement!==$('full')&&!$('mobileBar').contains(document.activeElement)){e.preventDefault();$('play').click()}}
 function reset(t){d=t;stopAt=null;if(comparison)focus(objects[0],true)}
 $('now').onclick=()=>{reset(today());$('speed').selectedIndex=0;direction(1)}
 let anchor
@@ -558,11 +558,10 @@ canvas.addEventListener('pointerdown',()=>{$('results').replaceChildren();$('sea
 const dates=[undefined,'short'].map(era=>new Intl.DateTimeFormat('ru',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC',era}))
 let last=performance.now(),lastMinute,lastFamily=-Infinity
 function frame(now){
- const idle=!playing&&!experimentView&&!pointers.size&&travel.lengthSq()===0&&Math.abs(dist-zoom)<zoom*1e-4
+ const idle=!playing&&!pointers.size&&travel.lengthSq()===0&&Math.abs(dist-zoom)<zoom*1e-4
  if(idle&&now-last<90){requestAnimationFrame(frame);return}
  const dt=Math.min(.5,(now-last)/1000);last=now
  if(!idle)adjustResolution(dt)
- if(experimentView){experimentView.draw(renderer,dt,yaw,pitch,width,height,immersive);requestAnimationFrame(frame);return}
  if(playing){if(comparison)focus(objects[0],true);d+=dt*dir*Number($('speed').value)}
  if(stopAt!=null&&(d-stopAt)*dir>=0){d=stopAt;stopAt=null;play(false)}
  const minute=Math.floor(d*1440)
@@ -624,53 +623,3 @@ function frame(now){
  requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)
-import {simulate} from './run.js'
-import {playback} from './view.js?v=3'
-import {pair,GM} from './gravity.js'
-let experimentView
-$('experiments').onclick=()=>$('experiment').showModal()
-function coordinates(o,t){
- return position(elements(o,t)).multiplyScalar(AU)
-}
-function state(o){
- const p=coordinates(o,0)
- const v=coordinates(o,.001).sub(coordinates(o,-.001)).divideScalar(172.8)
- return {p,v,mu:GM[o.index]}
-}
-function begin(bodies,breakup){
- const ra=breakup?950:6170,rb=breakup?550:3390
- const origin=breakup?{p:new V(2.7*AU,0,0),v:new V(0,0,-Math.sqrt(GM[0]/(2.7*AU)))}:state(earth)
- const radial=origin.p.clone().normalize(),axis=new V(-radial.z,0,radial.x).normalize()
- const separation=axis.clone().multiplyScalar(breakup?55000:80000).addScaledVector(radial,breakup?0:12000)
- const [a,b]=pair(origin,breakup?2000:GM[3]+GM[10]-GM[4],breakup?500:GM[4],separation,axis.multiplyScalar(breakup?-12:-5))
- const run=simulate(bodies,a,b,ra,rb,breakup)
- $('status').textContent='Гипотеза · '+(bodies.length+2)+' тел'+(breakup?' → 43 тела':'')
- const old=[yaw,pitch]
- yaw=Math.atan2(-radial.x,-radial.z)+.28;pitch=.25
- experimentView=playback(run,ra,rb,scene)
- $('title').textContent=breakup?'Фаэтон':'Тейя'
-
- $('assumptions').textContent=breakup?'Фаэтон и ударное тело на расстоянии 2,7 а. е. от Солнца. Радиусы 950 и 550 км, отношение масс 4 к 1. Начальная скорость сближения 12 км/с. Условное дробление при контакте. На разрушение и разлёт отведено 40% энергии удара.':'Крупное тело — протоземля, меньшее — Тейя. Начальная скорость 5 км/с, поперечное смещение 12 000 км. Масса Тейи равна массе Марса. Расчёт до касания, без готовой Луны.'
- $('assumptions').textContent+=' Цвета различают тела в расчёте. Реальных снимков этих тел нет.'
- $('experiment').close()
- document.body.classList.add('experiment')
- $('lab').hidden=$('transport').hidden=false
- $('leave').onclick=()=>{
-  experimentView.dispose();experimentView=null
-  ;[yaw,pitch]=old
-  $('lab').hidden=$('transport').hidden=true
-  document.body.classList.remove('experiment')
- }
-}
-for(const button of document.querySelectorAll('[data-mode]'))button.onclick=()=>{
- const breakup=button.dataset.mode==='phaethon'
- const bodies=[{p:new V(),v:new V(),mu:GM[0]}]
- for(const o of objects.slice(1,10)){
-  if(o!==earth)bodies.push(state(o))
-  else if(breakup){
-   const moon=state(objects[10])
-   bodies.push(...pair(state(earth),GM[3],GM[10],moon.p,moon.v))
-  }
- }
- begin(bodies,breakup)
-}

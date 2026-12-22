@@ -10,7 +10,6 @@
 
 - Каталог содержит более 1,6 млн малых тел и 461 спутник. На общем плане главного пояса показана выборка из 11 118 орбит.
 - Для планет использованы средние элементы JPL примерно от 3000 года до н. э. до 3000 года н. э. За этими границами показано условное движение. Планеты, спутники и кометы в основном режиме следуют аналитическим орбитам.
-- «Тейя» и «Фаэтон» — отдельные численные эксперименты с попарным ньютоновским притяжением участников каждой сцены. Начальные условия заданы. Разрушение Фаэтона упрощено, а расчёт для Тейи заканчивается первым касанием.
 - Доступны карты, фотографии и модели формы. При отсутствии данных приложение сообщает об этом. Цвета, ориентация осей и заполненные пробелы в мозаиках могут отличаться от наблюдений.
 
 ### Запуск
@@ -23,7 +22,7 @@ Kosmoskop is an interactive 3D Solar System explorer with a Russian-language int
 
 Drag to orbit the camera, scroll or pinch to zoom, and select the date to jump to a year. Search examples include `Titan`, `99942` and `1P/Halley`. The catalog contains over 1.6 million small bodies and 461 satellites. The main belt view samples 11,118 orbits.
 
-Planetary positions use JPL's approximate elements from about 3000 BCE to 3000 CE. Dates outside that range are illustrative. The separate Theia and Phaethon experiments integrate mutual Newtonian gravity within each scene using assumed initial conditions. Theia stops at first contact. The Phaethon breakup is an idealized energy model. Neither experiment reconstructs a historical event.
+Planetary positions use JPL's approximate elements from about 3000 BCE to 3000 CE. Dates outside that range are illustrative.
 
 ### Run locally
 
