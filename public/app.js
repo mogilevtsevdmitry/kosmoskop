@@ -3,10 +3,12 @@ const [physical,minor,observations]=await Promise.all(['physical','minor','obser
 import * as T from './three.module.min.js'
 const $=id=>document.getElementById(id), V=T.Vector3, rad=Math.PI/180, AU=149597870.7
 const scene=new T.Scene(), camera=new T.PerspectiveCamera(39,1,1e-10,1e6)
-const renderer=new T.WebGLRenderer({antialias:true,logarithmicDepthBuffer:true})
+// Select sizes before decoding. Resizing an 8K image after loading still allocates its full buffer.
+const compact=matchMedia('(pointer: coarse), (max-width: 800px)').matches||navigator.maxTouchPoints>1
+const renderer=new T.WebGLRenderer({antialias:!compact,logarithmicDepthBuffer:true})
 document.body.prepend(renderer.domElement)
 function resize(){
- renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+ renderer.setPixelRatio(Math.min(devicePixelRatio,compact?1.5:2))
  renderer.setSize(innerWidth,innerHeight)
  camera.aspect=innerWidth/innerHeight
  camera.updateProjectionMatrix()
@@ -18,7 +20,7 @@ function texture(file){
  tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8
  return tex
 }
-scene.background=texture('maps/8k_stars_milky_way.jpg')
+scene.background=texture(compact?'mobile/sky.jpg':'maps/8k_stars_milky_way.jpg')
 scene.background.mapping=T.EquirectangularReflectionMapping
 scene.backgroundIntensity=.72
 scene.backgroundRotation.z=.55
@@ -32,13 +34,18 @@ const names='Солнце Меркурий Венера Земля Марс Юп
 const english='Sun Mercury Venus Earth Mars Jupiter Saturn Uranus Neptune Pluto Moon'.split(' ')
 const maps=english.map(name=>observations[name.toLowerCase()])
 for(const [i,file] of [[0,'8k_sun'],[3,'8k_earth_daymap'],[8,'2k_neptune']])maps[i].map='maps/'+file+'.jpg'
-const previews='sun mercury venus_atmosphere earth_daymap mars jupiter saturn uranus neptune pluto moon'.split(' ').map((key,i)=>i===9?maps[i].map:key+'.jpg')
+function bodyTexture(media){
+ if(!compact)return media.map
+ const name=media.map.split('/').pop().replace(/^[28]k_/,'').replace(/\.png$/,'.jpg')
+ return 'mobile/full-'+name
+}
+const previews='sun mercury venus_atmosphere earth_daymap mars jupiter saturn uranus neptune pluto moon'.split(' ').map((key,i)=>compact?'mobile/'+key+'.jpg':i===9?maps[i].map:key+'.jpg')
 const radii=[696340,2440,6052,6371,3390,69911,58232,25362,24622,1188,1737]
 const periods=[25,58.65,-243,.99727,1.026,.41354,.444,-.718,.671,-6.387,27.322]
 const sphere=new T.SphereGeometry(1,192,128)
 const objects=[]
 function create(name,media,radius,index){
- const file=previews[index]||media?.map
+ const file=previews[index]||(media?.map&&bodyTexture(media))
  const mat=new (index===0?T.MeshBasicMaterial:T.MeshPhongMaterial)({map:file?texture(file):null,...(index===0?{}:{specular:0x090909})})
  const mesh=new T.Mesh(sphere,mat), group=new T.Group()
  group.add(mesh);group.scale.setScalar(radius/AU)
@@ -55,7 +62,7 @@ names.forEach((name,i)=>create(name,maps[i],radii[i],i))
 const saturn=objects[6],earth=objects[3]
 const ringGeo=new T.RingGeometry(1.14,2.38,512)
 for(let i=0;i<ringGeo.attributes.position.count;i++)ringGeo.attributes.uv.setXY(i,i<513?0:1,.5)
-const ring=new T.Mesh(ringGeo,new T.MeshBasicMaterial({map:texture('maps/8k_saturn_ring_alpha.png'),transparent:true,side:T.DoubleSide,color:0xe6d5bd}))
+const ring=new T.Mesh(ringGeo,new T.MeshBasicMaterial({map:texture(compact?'mobile/rings.png':'maps/8k_saturn_ring_alpha.png'),transparent:true,side:T.DoubleSide,color:0xe6d5bd}))
 ring.rotation.x=Math.PI/2;saturn.mesh.add(ring)
 const clouds=new T.Mesh(sphere,new T.MeshPhongMaterial({alphaMap:texture('earth_clouds.jpg'),transparent:true,opacity:.85}))
 clouds.scale.setScalar(1.006);earth.mesh.add(clouds)
@@ -278,8 +285,8 @@ function focus(o,wide=false){
  yaw=o.index?Math.atan2(-v.x,-v.z)+.68:0;pitch=wide?.85:o===saturn?(Math.sin(yaw)>0?.23:.62):.28
  zoom=wide?139:o.radius/AU*(o===saturn?6.6:5.25)*Math.max(1,1.45/camera.aspect)
  for(const x of objects)if(x!==o&&x.high){x.high.dispose();x.high=null;x.mesh.material.map=x.base}
- if(!wide&&o.index<11&&o.index!==9&&!o.high){
-  o.high=texture(o.media.map)
+ if(!wide&&o.index<11&&(compact||o.index!==9)&&!o.high){
+  o.high=texture(bodyTexture(o.media))
   o.mesh.material.map=o.high
  }
  setupFamily(o);info();rebuild()
