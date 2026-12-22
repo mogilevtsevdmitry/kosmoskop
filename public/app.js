@@ -11,7 +11,9 @@ const scene=new T.Scene(), camera=new T.PerspectiveCamera(39,1,1e-10,1e6)
 // Select sizes before decoding. Resizing an 8K image after loading still allocates its full buffer.
 const compact=matchMedia('(pointer: coarse), (max-width: 800px)').matches||navigator.maxTouchPoints>1
 const renderer=new T.WebGLRenderer({antialias:!compact,logarithmicDepthBuffer:true})
-document.body.prepend(renderer.domElement)
+const canvas=renderer.domElement
+document.body.prepend(canvas)
+let width=0,height=0,immersive=false
 const maxRatio=Math.min(devicePixelRatio,compact?1.5:2)
 let pixelRatio=maxRatio,slowFrames=0,fastFrames=0
 function adjustResolution(dt){
@@ -26,13 +28,24 @@ function adjustResolution(dt){
  pixelRatio=next
  renderer.setPixelRatio(next)
 }
+// Use the displayed canvas size for both projection and drawing, independent of GPU resolution.
 function resize(){
- renderer.setPixelRatio(pixelRatio)
- renderer.setSize(innerWidth,innerHeight)
- camera.aspect=innerWidth/innerHeight
+ const w=canvas.clientWidth,h=canvas.clientHeight
+ if(!w||!h||(w===width&&h===height))return
+ const aspect=w/h
+ if(width&&!overview&&zoom<target.radius/AU*30){
+  const correction=Math.max(1,1.45/aspect)/Math.max(1,1.45/camera.aspect)
+  zoom=Math.max(target.radius/AU*1.08,zoom*correction)
+  dist=Math.max(target.radius/AU*1.08,dist*correction)
+ }
+ width=w;height=h
+ renderer.setSize(width,height,false)
+ camera.aspect=aspect
  camera.updateProjectionMatrix()
 }
-resize();window.onresize=resize
+renderer.setPixelRatio(pixelRatio)
+resize()
+new ResizeObserver(resize).observe(canvas)
 const loader=new T.TextureLoader()
 function texture(file,ready){
  const tex=loader.load(file,ready)
@@ -211,17 +224,17 @@ function renderFamily(close){
   const p=moonPoint(moon,position(elements(moon,d)))
   const {button,label,radius}=moon
   const projected=screen.copy(p).add(center).project(camera)
-  const x=(projected.x+1)*innerWidth/2,y=(1-projected.y)*innerHeight/2
+  const x=(projected.x+1)*width/2,y=(1-projected.y)*height/2
   ray.subVectors(p,eye)
   const t=-eye.dot(ray)/ray.lengthSq()
   const behind=t>0&&t<1&&ray.multiplyScalar(t).add(eye).lengthSq()<(target.radius/AU)**2
-  const hidden=behind||projected.z< -1||projected.z>1||x<6||x>innerWidth-6||y<top||y>bottom||(x>card.left-8&&x<card.right+8&&y>card.top-8&&y<card.bottom+8)
+  const hidden=behind||projected.z< -1||projected.z>1||x<6||x>width-6||y<top||y>bottom||(x>card.left-8&&x<card.right+8&&y>card.top-8&&y<card.bottom+8)
   if(button.hidden!==hidden)button.hidden=hidden
   if(hidden)continue
-  const showName=taken.length<10&&x<innerWidth-110&&!taken.some(([u,v])=>Math.abs(u-x)<100&&Math.abs(v-y)<23)
+  const showName=taken.length<10&&x<width-110&&!taken.some(([u,v])=>Math.abs(u-x)<100&&Math.abs(v-y)<23)
   if(label.hidden===showName)label.hidden=!showName
   if(showName)taken.push([x,y])
-  const pixels=radius*innerHeight/(Math.tan(camera.fov*rad/2)*p.distanceTo(eye))
+  const pixels=radius*height/(Math.tan(camera.fov*rad/2)*p.distanceTo(eye))
   button.style.cssText='left:'+x+'px;top:'+y+'px;--dia:'+Math.max(5,pixels)+'px'
  }
 }
@@ -325,7 +338,7 @@ for(const o of objects){
  b.innerHTML='<i style="background-image:url('+previews[o.index]+')"></i>'+o.name
  b.onclick=()=>focus(o);document.querySelector('nav').append(b)
 }
-const canvas=renderer.domElement,pointers=new Map()
+const pointers=new Map()
 const beltButton=document.createElement('button')
 beltButton.innerHTML='<i style="background:radial-gradient(ellipse,transparent 30%,#c3996c 36%,transparent 42%,#ead4ad 49%,transparent 57%);transform:rotate(-25deg) scaleY(.65);box-shadow:none"></i>Пояс'
 beltButton.title='Главный пояс астероидов'
@@ -379,7 +392,7 @@ function nearest(e){
  for(let j=0;j<points.count;j++){
   pick.fromBufferAttribute(points,j).project(camera)
   if(pick.z>1||pick.z< -1)continue
-  const dx=(pick.x+1)*innerWidth/2-e.clientX,dy=(1-pick.y)*innerHeight/2-e.clientY
+  const dx=(pick.x+1)*width/2-e.clientX,dy=(1-pick.y)*height/2-e.clientY
   const r=dx*dx+dy*dy
   if(r<best){best=r;index=j}
  }
@@ -395,17 +408,17 @@ beltButton.onclick=showBelt
 canvas.addEventListener('pointerdown',e=>{press=[e.clientX,e.clientY];tip.hidden=true})
 canvas.addEventListener('pointermove',e=>{
  tip.hidden=true
- if(!inBelt||experimentView||e.buttons)return
+ if(immersive||!inBelt||experimentView||e.buttons)return
  const j=nearest(e)
  canvas.style.cursor=j>=0?'pointer':'grab'
  if(j<0)return
  tip.textContent=beltRows[j][0]
- tip.style.left=Math.min(e.clientX+13,innerWidth-165)+'px';tip.style.top=e.clientY+15+'px'
+ tip.style.left=Math.min(e.clientX+13,width-165)+'px';tip.style.top=e.clientY+15+'px'
  tip.hidden=false
 })
 canvas.addEventListener('pointerleave',()=>tip.hidden=true)
 canvas.addEventListener('click',e=>{
- if(!inBelt||experimentView||!press||Math.hypot(e.clientX-press[0],e.clientY-press[1])>5)return
+ if(immersive||!inBelt||experimentView||!press||Math.hypot(e.clientX-press[0],e.clientY-press[1])>5)return
  const j=nearest(e)
  if(j>=0)selectMinor(beltRows[j])
 })
@@ -428,7 +441,22 @@ canvas.onpointermove=e=>{
 $('plus').onclick=()=>scale(.6);$('minus').onclick=()=>scale(1.65)
 $('center').onclick=()=>focus(target)
 $('overview').onclick=()=>focus(objects[0],true)
-$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+function setImmersive(active){
+ immersive=active
+ document.body.classList.toggle('immersive',active)
+ tip.hidden=true
+ const button=$('full')
+ button.title=active?'Вернуться к обычному виду':'Полный экран'
+ button.setAttribute('aria-label',button.title)
+ button.setAttribute('aria-pressed',String(active))
+}
+$('full').onclick=()=>{
+ setImmersive(!immersive)
+ if(!immersive&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+ else if(immersive&&document.fullscreenEnabled)document.documentElement.requestFullscreen().catch(()=>{})
+}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)setImmersive(false)})
+document.addEventListener('keydown',e=>{if(immersive&&e.key==='Escape')$('full').click()})
 $('help').onclick=()=>$('info').showModal()
 $('paths').onclick=()=>{orbit=!orbit;$('paths').classList.toggle('on',orbit)}
 function play(state){playing=state;$('play').textContent=state?'Ⅱ':'▶'}
@@ -438,7 +466,7 @@ function direction(sign){
 $('play').onclick=()=>play(!playing)
 $('back').onclick=()=>{stopAt=null;direction(-1)}
 $('forward').onclick=()=>{stopAt=null;direction(1)}
-window.onkeydown=e=>{if(e.code==='Space'&&!document.querySelector('dialog[open]')&&!['INPUT','SELECT'].includes(document.activeElement.tagName)&&!$('mobileBar').contains(document.activeElement)){e.preventDefault();experimentView?experimentView.toggle():$('play').click()}}
+window.onkeydown=e=>{if(e.code==='Space'&&!document.querySelector('dialog[open]')&&!['INPUT','SELECT'].includes(document.activeElement.tagName)&&document.activeElement!==$('full')&&!$('mobileBar').contains(document.activeElement)){e.preventDefault();experimentView?experimentView.toggle():$('play').click()}}
 function reset(t){d=t;stopAt=null;if(comparison)focus(objects[0],true)}
 $('now').onclick=()=>{reset(today());$('speed').selectedIndex=0;direction(1)}
 let anchor
@@ -532,7 +560,7 @@ function frame(now){
  if(idle&&now-last<90){requestAnimationFrame(frame);return}
  const dt=Math.min(.5,(now-last)/1000);last=now
  if(!idle)adjustResolution(dt)
- if(experimentView){experimentView.draw(renderer,dt,yaw,pitch);requestAnimationFrame(frame);return}
+ if(experimentView){experimentView.draw(renderer,dt,yaw,pitch,width,height,immersive);requestAnimationFrame(frame);return}
  if(playing){if(comparison)focus(objects[0],true);d+=dt*dir*Number($('speed').value)}
  if(stopAt!=null&&(d-stopAt)*dir>=0){d=stopAt;stopAt=null;play(false)}
  const minute=Math.floor(d*1440)
@@ -545,13 +573,13 @@ function frame(now){
  let hint=(comparison?'Δr ×'+comparison.gain+'  ·  '+Math.round(2000+comparison.a/365.25)+' → '+Math.round(2000+comparison.b/365.25)+' г.  ·  '+comparison.list.map(o=>o.name+' Δe '+(elements(o,comparison.b)[1]-elements(o,comparison.a)[1]).toFixed(6)).join('  ·  '):'')+((outside(d)||comparison&&outside(comparison.b))?'  Условное движение за пределами модели JPL. Прошлое не восстановлено.':'')
  updatePositions()
  if(!comparison&&orbit&&Math.abs(lastOrbit-d)>3652)rebuild()
- lines.visible=orbit
 
  travel.multiplyScalar(Math.exp(-dt*17))
  if(travel.length()<zoom*.001)travel.set(0,0,0)
  aim.copy(target.group.position).add(travel)
  dist+=(1-Math.exp(-dt*13))*(zoom-dist)
  const close=!overview&&dist<Math.max(familyRange,target.radius/AU*30)
+ lines.visible=orbit&&!(immersive&&close)
  if(close&&target.index&&now-readingsAt>150&&$('facts').getClientRects().length){
   updateReadings(target,elements(target,d));readingsAt=now
  }
@@ -563,24 +591,25 @@ function frame(now){
  if($('description').hidden===close)$('description').hidden=!close
  const hidePhoto=!close||target.mesh.visible
  if($('observation').hidden!==hidePhoto)$('observation').hidden=hidePhoto
- camera.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(dist).add(aim)
+ const distance=immersive&&close&&compact?Math.max(target.radius/AU*1.08,dist*(target===saturn?.83:.62)):dist
+ camera.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).multiplyScalar(distance).add(aim)
  camera.lookAt(aim)
- camera.setViewOffset(innerWidth,innerHeight,close&&innerWidth>800?-innerWidth*.105:0,innerHeight*.055,innerWidth,innerHeight)
+ camera.setViewOffset(width,height,!immersive&&close&&width>800?-width*.105:0,immersive?0:height*.055,width,height)
  camera.updateMatrixWorld()
  sky.position.copy(camera.position)
  light.position.copy(target.group.position).normalize().negate()
  if(!target.index)light.position.set(1,1,1)
- if(!close||pointers.size||now-lastFamily>=32){
+ if(!immersive&&(!close||pointers.size||now-lastFamily>=32)){
   renderFamily(close)
   lastFamily=now
  }
  for(const o of objects)if(o.parent)o.group.visible=!(close&&target===o.parent)
  const taken=[]
  for(const o of objects){
-  if(close){if(!o.label.hidden)o.label.hidden=true;continue}
+  if(close||immersive){if(!o.label.hidden)o.label.hidden=true;continue}
   const pos=o.group.position.clone().project(camera)
-  const x=(pos.x+1)*innerWidth/2,y=(1-pos.y)*innerHeight/2
-  const visible=!close&&pos.z<1&&pos.z> -1&&x>0&&x<innerWidth-45&&y>95&&y<innerHeight-172&&!taken.some(([u,v])=>Math.abs(x-u)<73&&Math.abs(y-v)<23)&&(!comparison||comparison.list.includes(o)||!o.index)
+  const x=(pos.x+1)*width/2,y=(1-pos.y)*height/2
+  const visible=!close&&pos.z<1&&pos.z> -1&&x>0&&x<width-45&&y>95&&y<height-172&&!taken.some(([u,v])=>Math.abs(x-u)<73&&Math.abs(y-v)<23)&&(!comparison||comparison.list.includes(o)||!o.index)
   if(o.label.hidden===visible)o.label.hidden=!visible
   if(visible){taken.push([x,y]);o.label.style.left=x+'px';o.label.style.top=y+'px'}
  }
@@ -594,7 +623,7 @@ function frame(now){
 }
 requestAnimationFrame(frame)
 import {simulate} from './run.js'
-import {playback} from './view.js'
+import {playback} from './view.js?v=3'
 import {pair,GM} from './gravity.js'
 let experimentView
 $('experiments').onclick=()=>$('experiment').showModal()
