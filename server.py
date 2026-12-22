@@ -5,6 +5,8 @@ from functools import lru_cache, partial
 from urllib.parse import unquote
 from datetime import date
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
+with open('public/minor.json') as f:
+    physical = json.load(f)
 tables = []
 for filename in ('num.gz','un.gz','COMET'):
     with (gzip.open if filename.endswith('.gz') else open)(filename,'rb') as f:
@@ -44,7 +46,9 @@ def search(term):
                 a=a/(1-e) if e!=1 else a
                 M=0
             else: epoch-=51544.5
-            found.append([name,a,e,i,w,node,M,epoch,k])
+            designation = (name.split()[0] if k == 0 else
+                           name.split('/')[0].split('(')[0].strip() if k == 2 else name)
+            found.append([name,a,e,i,w,node,M,epoch,k,physical.get(designation)])
             if len(found)==30:return found
     return found
 

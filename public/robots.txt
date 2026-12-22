@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /search
+
+Sitemap: https://xn--j1aafhbbhlc.xn--p1ai/sitemap.xml

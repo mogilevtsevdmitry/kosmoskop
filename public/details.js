@@ -23,12 +23,12 @@ const num=n=>fmt.format(n)
 const mass=n=>{const exp=Math.floor(Math.log10(n));return num(n/10**exp)+' × 10'+String(exp).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c])+' кг'}
 const hours=h=>h>=48?num(h/24)+' сут.':num(h)+' ч'
 const AU=149597870.7
-export function describe(o,key,physical,minor,el){
+export function describe(o,key,physical,el){
  const panel=document.querySelector('main'),facts=document.getElementById('facts')
  panel.classList.remove('folded')
  document.getElementById('fold').setAttribute('aria-expanded','true')
  const [diameter,m,density,spin,year,albedo,gravity,escape]=physical[key]||[]
- const [size,reflect,rotation,H]=minor[o.designation]||[]
+ const [size,reflect,rotation,H]=o.properties||[]
  const rows=[]
  function section(title){rows.push('<h3>'+title+'</h3>')}
  function row(title,value,id=''){rows.push('<div><span>'+title+'</span><strong '+(id?'id="'+id+'"':'')+'>'+value+'</strong></div>')}
@@ -40,7 +40,7 @@ export function describe(o,key,physical,minor,el){
   rows.push('<a class="provenance" href="'+source+'" target="_blank" rel="noopener">'+label+' ↗</a>')
  }else if(media?.photo)rows.push('<p>Доступен отдельный снимок. Полной карты для 3D в каталоге нет.</p>')
  if(media?.photo){
-  rows.push('<figure><a href="'+media.photo+'" target="_blank" rel="noopener"><img src="'+media.photo+'" alt="Снимок объекта"></a><figcaption>Снимок объекта<br><a href="'+media.photoSource+'" target="_blank" rel="noopener">Источник и обработка ↗</a></figcaption></figure>')
+  rows.push('<figure><a href="'+media.photo+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="'+media.photo+'" alt="Снимок объекта"></a><figcaption>Снимок объекта<br><a href="'+media.photoSource+'" target="_blank" rel="noopener">Источник и обработка ↗</a></figcaption></figure>')
  }
  if(stories[key])rows.push('<p>'+stories[key]+'</p>')
  if(sun){
