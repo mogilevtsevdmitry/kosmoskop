@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://xn--j1aafhbbhlc.xn--p1ai/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="modulepreload" href="/three.module.min.js">
-<link rel="modulepreload" href="/app.js?v=5">
+<link rel="modulepreload" href="/app.js?v=6">
 <link rel="preload" href="/mobile/saturn.jpg" as="image" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Космоскоп">
@@ -37,6 +37,11 @@ body.immersive aside{position:fixed;top:max(12px,env(safe-area-inset-top));right
 body.immersive #full{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
 body.immersive #observation{left:50%;top:50%;max-width:95vw}
 body.immersive #observation img{max-width:95vw;max-height:85dvh}
+#music-toggle{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:#0b111deb;z-index:7;color:var(--gold)}
+#music-toggle[hidden],#music-toggle[aria-pressed=false] .sound-on,#music-toggle[aria-pressed=true] .sound-off{display:none}
+#music-toggle[aria-pressed=false]{color:#a7b3c5}
+body.immersive:has(#music-toggle:not([hidden])) aside{right:calc(max(12px,env(safe-area-inset-right)) + 52px)}
+body:has(#music-toggle:not([hidden])) header{right:calc(max(12px,env(safe-area-inset-right)) + 52px)}
 #full svg{display:block;margin:auto}
 #full[aria-pressed=false] .exit,#full[aria-pressed=true] .enter{display:none}
 #labels{pointer-events:none}button,input,select{font:inherit;color:inherit;background:transparent;border:0;border-radius:10px;padding:10px;cursor:pointer}button:hover,select:hover,.on{background:#ffffff14;color:var(--gold)}option{background:#121822}input{cursor:text;background:#ffffff0b;min-width:0}header,footer,.row,nav{display:flex;align-items:center;gap:10px}header,footer,aside,main,#labels button,#results,#hint{position:absolute}header{inset:24px 3% auto}strong{font-size:17px;letter-spacing:5px;margin-right:auto;display:flex;align-items:center;gap:14px}svg{vertical-align:middle}header>button,#search,aside,footer,#results,dialog{background:#0b111deb;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px #0004;color:white}header>button,#search{border-radius:30px;padding:12px 18px}#search{width:242px}#results{right:3%;top:80px;width:320px;max-height:60vh;overflow:auto;z-index:5}#results button{display:block;width:100%;text-align:left}#results:empty{display:none}main{left:5%;top:29%;pointer-events:none}h1{font-size:clamp(44px,5.6vw,94px);font-weight:500;letter-spacing:-.05em;margin:12px 0 26px;max-width:38vw;overflow-wrap:anywhere}small,b{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}p{color:#abb6c9;line-height:1.55}#facts{border-left:1px solid #ffc67888;padding-left:17px;line-height:1.7;font-size:17px}span{color:#a7b3c5;font-size:13px}aside{right:3%;top:38%;display:grid;padding:4px}aside button{font-size:21px;width:42px}footer{bottom:22px;left:50%;transform:translateX(-50%);flex-direction:column;padding:10px 20px;width:min(940px,94%);gap:6px;border-radius:24px}nav{width:100%;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;overflow-x:auto;overflow-y:hidden}
@@ -115,4 +120,13 @@ main h1{font-size:clamp(26px,3vw,42px);margin:7px 0 0;max-width:100%;line-height
 <dialog id=panel><button style="float:right" onclick="panel.close()">✕</button><h2>Интервал</h2><p>Годы по астрономической нумерации. Год 0 соответствует 1 году до н. э.</p><div class=row><input id=start type=number value=1000> → <input id=end type=number value=2000></div><p><select id=which></select><select id=gain><option value=20>Δr ×20</option><option value=1>Реальный масштаб</option></select></p><button id=show>Сравнить</button> <button id=run>Проиграть интервал</button><p>В режиме Δr ×20 показана плоская схема с увеличенной в 20 раз разницей радиусов по сравнению с началом интервала. Золотая линия — начало, голубая — конец. Между ними три промежуточные орбиты. Для планет модель JPL применима примерно от −3000 до 3000 года.</p></dialog>
 <dialog id=jump><h2>Перейти к году</h2><input id=year type=number><button id=go>Перейти</button> <button onclick="jump.close()">Отмена</button><p>За пределами таблицы меняется только фаза на фиксированных орбитах. Историческая реконструкция там невозможна.</p></dialog>
 <dialog id=info><button style="float:right" onclick="info.close()">✕</button><h2>Космоскоп</h2><p>Подлетайте к планетам и спутникам, исследуйте пояс астероидов и перематывайте время, чтобы увидеть, как меняются орбиты. Прямо в браузере.</p><h3>Управление</h3><p>Перетаскивайте небо для поворота камеры. Колесо или щипок меняют масштаб. Нажмите на название, чтобы подлететь. Пробел ставит время на паузу. Нажмите дату для перехода к году.</p><p>Поиск по английскому имени или обозначению JPL, например Titan, Apophis, 1P/Halley. Для главных объектов доступны русские названия.</p><p>Размеры и расстояния в едином масштабе. На общем плане спутники отмечены маркерами. Карты собраны из наблюдений, часть цветов усилена, пропуски в мозаиках могут быть восстановлены. При отсутствии карты показывается отдельный снимок или только положение тела. Ориентация осей и вращение иллюстративны. Земля показана в барицентре Земля–Луна.</p><p>Планеты — средние элементы с вековыми изменениями. Малые тела и спутники — приближение двух тел, плоскости спутников упрощены. Гравитационные возмущения всех тел не интегрируются.</p><p>Данные NASA JPL · <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">Планеты</a> · <a href="https://ssd.jpl.nasa.gov/sats/elem/">Спутники</a> · <a href="https://ssd.jpl.nasa.gov/sb/elem_tables.html">Малые тела</a></p><p><a href="observations/sources.html" target="_blank">Карты, снимки и лицензии</a></p><p>Текстуры <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> · CC BY 4.0, уменьшенные копии и освещение в 3D.</p></dialog>
-<script src=data.js defer></script><script type=module src=app.js?v=5></script>
+<audio id=music src="/audio/too-brief.mp3" loop preload="none"></audio>
+<button id=music-toggle type=button aria-label="Музыка" aria-pressed="false" title="Включить музыку" hidden>
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 9h4l5-4v14l-5-4H3z"/>
+<path class="sound-on" d="M15.5 9a4 4 0 0 1 0 6m2.8-8.5a8 8 0 0 1 0 11"/>
+<path class="sound-off" d="m16 10 5 5m0-5-5 5"/>
+</svg>
+</button>
+<script type="module" src="music.js"></script>
+<script src=data.js defer></script><script type=module src=app.js?v=6></script>
